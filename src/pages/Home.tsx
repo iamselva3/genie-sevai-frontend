@@ -46,7 +46,7 @@ function Shelf({
           </button>
         </div>
       </div>
-      <div ref={scroller} className="no-scrollbar -mx-4 flex snap-x snap-mandatory gap-4 overflow-x-auto px-4 pb-2 md:-mx-8 md:gap-5 md:px-8">
+      <div ref={scroller} className="no-scrollbar flex snap-x snap-mandatory gap-4 overflow-x-auto pb-2 md:gap-5">
         {near ? children : Array.from({ length: 4 }, (_, i) => <Skeleton key={i} className={clsx('flex-none', placeholder)} />)}
       </div>
     </section>
@@ -260,9 +260,9 @@ const PROMISES = ['Trained, background-verified professionals', 'Fixed prices, s
 function ShieldBadge() {
   return (
     <svg viewBox="0 0 40 44" className="h-10 w-9 flex-none" aria-hidden>
-      <path d="M20 2 36 8v12c0 11-7 18-16 22C11 38 4 31 4 20V8Z" fill="#2C2C31" />
-      <path d="M20 2 36 8v12c0 11-7 18-16 22Z" fill="#111111" />
-      <path d="m12.5 21.5 5.2 5.2 10-11" fill="none" stroke="#fff" strokeWidth="3.4" strokeLinecap="round" strokeLinejoin="round" />
+      <path d="M20 2 36 8v12c0 11-7 18-16 22C11 38 4 31 4 20V8Z" fill="#FFD400" />
+      <path d="M20 2 36 8v12c0 11-7 18-16 22Z" fill="#E5BE00" />
+      <path d="m12.5 21.5 5.2 5.2 10-11" fill="none" stroke="#291D00" strokeWidth="3.4" strokeLinecap="round" strokeLinejoin="round" />
     </svg>
   );
 }
@@ -350,7 +350,7 @@ export default function Home() {
             </h1>
             <div className="card-soft mt-5 p-5 md:mt-7 md:p-7">
               <h2 className="text-[17px] font-medium text-mute md:text-[19px]">What do you need help with?</h2>
-              <div className="mt-5 grid grid-cols-3 gap-x-3 gap-y-6 md:gap-x-4 md:gap-y-8" data-testid="category-grid">
+              <div className="mt-5 grid grid-cols-2 gap-x-3 gap-y-6 sm:grid-cols-3 md:gap-x-4 md:gap-y-8" data-testid="category-grid">
                 {loading
                   ? Array.from({ length: 12 }, (_, i) => (
                       <div key={i} className="flex flex-col items-center gap-2">
@@ -441,7 +441,7 @@ export default function Home() {
               <li key={title} className="flex gap-4">
                 <span className="relative grid size-12 flex-none place-items-center rounded-2xl bg-white text-brand shadow-block">
                   <Icon className="size-5" aria-hidden />
-                  <span className="absolute -right-1.5 -top-1.5 grid size-5 place-items-center rounded-full bg-brand text-[11px] font-bold text-white">{i + 1}</span>
+                  <span className="absolute -right-1.5 -top-1.5 grid size-5 place-items-center rounded-full bg-sun text-[11px] font-bold text-ink">{i + 1}</span>
                 </span>
                 <span>
                   <span className="block text-[15.5px] font-semibold">{title}</span>

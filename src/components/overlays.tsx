@@ -1,6 +1,6 @@
 import { useQuery } from '@tanstack/react-query';
 import clsx from 'clsx';
-import { ArrowRight, Check, CornerDownLeft, MapPin, Search, X } from 'lucide-react';
+import { ArrowRight, Check, CornerDownLeft, LocateFixed, MapPin, Search, X } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { Link, useNavigate } from 'react-router-dom';
@@ -13,6 +13,7 @@ import { rupees } from '../lib/format';
 import { GoogleCancelled, googleAccessToken, googleReady, loadGoogle } from '../lib/google';
 import { useDebounced, useScrollLock } from '../lib/hooks';
 import { categoryIcon } from '../lib/icons';
+import { detectCurrentLocation, lookupPincode, matchServiceCity } from '../lib/location';
 import { CategoryArt } from './art';
 import { ContactForm, needsContact } from './contact';
 import { Button, FormError, Modal } from './ui';
@@ -130,13 +131,91 @@ function AuthSheet() {
 
 function CityPicker() {
   const { cityOpen, closeCity, toast } = useUi();
-  const { cities, citySlug, setCity } = useCity();
+  const { cities, citySlug, pincode: savedPincode, setCity, setLocation } = useCity();
+  const [pin, setPin] = useState(savedPincode ?? '');
+  const [busy, setBusy] = useState<'pin' | 'gps' | null>(null);
+  const [error, setError] = useState<string | null>(null);
+
+  useEffect(() => {
+    if (cityOpen) {
+      setPin(savedPincode ?? '');
+      setError(null);
+    }
+  }, [cityOpen, savedPincode]);
+
+  const applyPincode = async (e: React.FormEvent) => {
+    e.preventDefault();
+    const cleaned = pin.replace(/\D/g, '').slice(0, 6);
+    if (!/^\d{6}$/.test(cleaned)) {
+      setError('Enter a valid 6-digit pincode');
+      return;
+    }
+    setBusy('pin');
+    setError(null);
+    try {
+      const detected = await lookupPincode(cleaned);
+      const matched = matchServiceCity(detected.city, cities);
+      setLocation({ citySlug: matched?.slug, pincode: detected.pincode, label: detected.label });
+      closeCity();
+      toast(`Location set to ${detected.label}`);
+    } catch (err) {
+      setError(err instanceof Error ? err.message : 'Could not set pincode');
+    } finally {
+      setBusy(null);
+    }
+  };
+
+  const detectLocation = async () => {
+    setBusy('gps');
+    setError(null);
+    try {
+      const detected = await detectCurrentLocation();
+      const matched = matchServiceCity(detected.city, cities);
+      setLocation({ citySlug: matched?.slug, pincode: detected.pincode || null, label: detected.label });
+      closeCity();
+      toast(`Location detected: ${detected.label}`);
+    } catch (err) {
+      setError(err instanceof Error ? err.message : 'Could not detect location');
+    } finally {
+      setBusy(null);
+    }
+  };
+
   return (
     <Modal open={cityOpen} onClose={closeCity} title="Where do you need us?" variant="center">
-      <p className="-mt-1 mb-5 text-[14px] text-mute">Prices and slots depend on your city.</p>
+      <p className="-mt-1 mb-4 text-[14px] text-mute">Enter any 6-digit pincode, detect your location, or pick a city.</p>
+
+      <div className="mb-5 space-y-3">
+        <Button type="button" variant="ink" block busy={busy === 'gps'} disabled={busy !== null} onClick={detectLocation}>
+          <LocateFixed className="size-4" aria-hidden />
+          Use my current location
+        </Button>
+
+        <form onSubmit={applyPincode} className="flex gap-2">
+          <input
+            type="text"
+            inputMode="numeric"
+            maxLength={6}
+            value={pin}
+            onChange={(e) => {
+              setPin(e.target.value.replace(/\D/g, '').slice(0, 6));
+              if (error) setError(null);
+            }}
+            placeholder="Enter any 6-digit pincode (e.g. 600020)"
+            aria-label="Enter 6-digit pincode"
+            className="field flex-1"
+          />
+          <Button type="submit" variant="outline" className="h-12 shrink-0 px-4" busy={busy === 'pin'} disabled={busy !== null}>
+            Apply
+          </Button>
+        </form>
+        {error && <FormError>{error}</FormError>}
+      </div>
+
+      <p className="mb-2.5 text-[12px] font-semibold uppercase tracking-[0.06em] text-mute">Or choose a city</p>
       <div className="grid grid-cols-2 gap-3">
         {cities.map((c) => {
-          const active = c.slug === citySlug;
+          const active = !savedPincode && c.slug === citySlug;
           return (
             <button
               key={c.slug}
@@ -149,14 +228,14 @@ function CityPicker() {
               }}
               className={clsx(
                 'flex items-start justify-between rounded-2xl border p-4 text-left transition-all',
-                active ? 'border-line-2 bg-brand-soft shadow-block' : 'border-line-2 bg-white hover:border-line-2',
+                active ? 'border-brand bg-brand-soft shadow-block' : 'border-line-2 bg-white hover:border-brand',
               )}
             >
               <span>
                 <span className="block text-[16px] font-bold">{c.name}</span>
                 <span className="text-[12px] text-mute">{c.state}</span>
               </span>
-              {active ? <Check className="size-4" aria-hidden /> : <MapPin className="size-4 text-mute" aria-hidden />}
+              {active ? <Check className="size-4 text-ink" aria-hidden /> : <MapPin className="size-4 text-mute" aria-hidden />}
             </button>
           );
         })}

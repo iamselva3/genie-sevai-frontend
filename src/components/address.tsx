@@ -16,12 +16,12 @@ const LABELS: { value: Address['label']; icon: typeof House }[] = [
 /** Adds an address to the signed-in customer. `fixedCity` locks the city (checkout). */
 export function AddressForm({ fixedCity, onSaved, onCancel }: { fixedCity?: string; onSaved: (addressId: string) => void; onCancel?: () => void }) {
   const { setCustomer } = useAuth();
-  const { cities, citySlug } = useCity();
+  const { cities, citySlug, pincode: savedPincode } = useCity();
   const [label, setLabel] = useState<Address['label']>('Home');
   const [line1, setLine1] = useState('');
   const [line2, setLine2] = useState('');
   const [landmark, setLandmark] = useState('');
-  const [pincode, setPincode] = useState('');
+  const [pincode, setPincode] = useState(savedPincode ?? '');
   const [city, setCity] = useState(fixedCity ?? citySlug ?? '');
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [formError, setFormError] = useState<string | null>(null);

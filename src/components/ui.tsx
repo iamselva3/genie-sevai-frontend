@@ -15,14 +15,14 @@ import { useScrollLock } from '../lib/hooks';
 
 /* ---------------- Button ---------------- */
 
-/** ink = primary (black), sun = outlined accent (e.g. "Add"), outline = neutral, ghost, danger. */
+/** ink = primary (Signal Yellow), sun = outlined accent (e.g. "Add"), outline = neutral, ghost, danger. */
 type Variant = 'ink' | 'sun' | 'outline' | 'ghost' | 'danger';
 type Size = 'sm' | 'md' | 'lg';
 
 const VARIANTS: Record<Variant, string> = {
-  ink: 'bg-brand text-white shadow-[0_1px_2px_rgb(0_0_0/0.12)] hover:bg-brand-dark',
-  sun: 'bg-white text-ink border border-ink/30 hover:bg-brand-soft hover:border-ink',
-  outline: 'bg-white text-ink border border-line-2 hover:border-ink-3',
+  ink: 'bg-sun text-ink shadow-[0_1px_2px_rgb(41_29_0/0.12)] hover:bg-sun-deep',
+  sun: 'bg-white text-ink border border-line-2 hover:bg-sun-soft hover:border-brand',
+  outline: 'bg-white text-ink border border-line-2 hover:border-brand',
   ghost: 'bg-transparent text-ink hover:bg-tile',
   danger: 'bg-bad text-white hover:opacity-90',
 };
