@@ -91,9 +91,9 @@ function Header() {
   const { count } = useCart();
   const next = useNextSlot(citySlug);
   const home = customer?.addresses.find((a) => a.city === city?.slug && a.isDefault) ?? customer?.addresses.find((a) => a.city === city?.slug);
-  const where = home
-    ? `${home.label} · ${[home.line1, home.line2].filter(Boolean).join(', ')}`
-    : locationLabel ?? (city ? `${city.name}, ${city.state}` : 'Choose your city');
+  const where =
+    locationLabel ??
+    (home ? `${home.label} · ${[home.line1, home.line2].filter(Boolean).join(', ')}` : city ? `${city.name}, ${city.state}` : 'Choose your city');
 
   return (
     <header className="sticky top-0 z-30 h-[var(--header-h)] border-b border-line bg-white">

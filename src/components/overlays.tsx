@@ -131,10 +131,16 @@ function AuthSheet() {
 
 function CityPicker() {
   const { cityOpen, closeCity, toast } = useUi();
-  const { cities, citySlug, pincode: savedPincode, setCity, setLocation } = useCity();
+  const { cities, city, citySlug, pincode: savedPincode, locationLabel, setCity, setLocation } = useCity();
+  const { customer } = useAuth();
   const [pin, setPin] = useState(savedPincode ?? '');
   const [busy, setBusy] = useState<'pin' | 'gps' | null>(null);
   const [error, setError] = useState<string | null>(null);
+
+  const home = customer?.addresses.find((a) => a.city === city?.slug && a.isDefault) ?? customer?.addresses.find((a) => a.city === city?.slug);
+  const currentAddress =
+    locationLabel ??
+    (home ? `${home.label} · ${[home.line1, home.line2, home.pincode].filter(Boolean).join(', ')}` : city ? `${city.name}, ${city.state}` : null);
 
   useEffect(() => {
     if (cityOpen) {
@@ -184,6 +190,16 @@ function CityPicker() {
   return (
     <Modal open={cityOpen} onClose={closeCity} title="Where do you need us?" variant="center">
       <p className="-mt-1 mb-4 text-[14px] text-mute">Enter any 6-digit pincode, detect your location, or pick a city.</p>
+
+      {currentAddress && (
+        <div className="mb-4 flex items-center gap-2.5 rounded-xl border border-brand-light bg-brand-mist px-3.5 py-2.5 text-[13.5px]">
+          <MapPin className="size-4 shrink-0 text-brand-dark" aria-hidden />
+          <div className="min-w-0">
+            <span className="block text-[11px] font-semibold uppercase tracking-[0.06em] text-mute">Current location</span>
+            <span className="block truncate font-semibold text-ink">{currentAddress}</span>
+          </div>
+        </div>
+      )}
 
       <div className="mb-5 space-y-3">
         <Button type="button" variant="ink" block busy={busy === 'gps'} disabled={busy !== null} onClick={detectLocation}>

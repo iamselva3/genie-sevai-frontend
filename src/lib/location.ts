@@ -98,29 +98,35 @@ async function reverseGeocodeMappls(lat: number, lng: number): Promise<DetectedL
 }
 
 async function reverseGeocodeNominatim(lat: number, lng: number): Promise<DetectedLocation> {
-  const url = `https://nominatim.openstreetmap.org/reverse?format=jsonv2&lat=${lat}&lon=${lng}&addressdetails=1`;
-  const res = await fetch(url, { headers: { Accept: 'application/json' } });
+  const url = `https://nominatim.openstreetmap.org/reverse?format=jsonv2&lat=${lat}&lon=${lng}&addressdetails=1&accept-language=en`;
+  const res = await fetch(url, { headers: { Accept: 'application/json', 'Accept-Language': 'en' } });
   if (!res.ok) throw new Error('Location lookup failed');
   const data = (await res.json()) as {
     address?: {
       postcode?: string;
+      road?: string;
       suburb?: string;
       neighbourhood?: string;
-      city?: string;
+      village?: string;
       town?: string;
+      city?: string;
       state_district?: string;
       state?: string;
     };
   };
   const a = data?.address ?? {};
   const pincode = (a.postcode ?? '').replace(/\D/g, '').slice(0, 6);
-  const area = a.neighbourhood || a.suburb || '';
+  const area = a.neighbourhood || a.suburb || a.road || a.village || '';
   const city = a.city || a.town || a.state_district || '';
   const state = a.state || '';
   return { pincode, area, city, state, label: formatLocationLabel({ area, city, state, pincode }) };
 }
 
-/** Detects the user's current location via browser GPS + Mappls (when VITE_MAPPLS_TOKEN is set) or OSM fallback. */
+function hasNonLatin(text: string): boolean {
+  return /[^\u0000-\u024F]/.test(text);
+}
+
+/** Detects the user's current location via browser GPS + Mappls (when VITE_MAPPLS_TOKEN is set) or English OSM fallback. */
 export async function detectCurrentLocation(): Promise<DetectedLocation> {
   if (typeof navigator === 'undefined' || !navigator.geolocation) {
     throw new Error('Location detection is not supported in this browser');
@@ -137,12 +143,25 @@ export async function detectCurrentLocation(): Promise<DetectedLocation> {
   });
 
   const { latitude, longitude } = pos.coords;
+  let result: DetectedLocation | null = null;
   if (MAPPLS_TOKEN) {
     try {
-      return await reverseGeocodeMappls(latitude, longitude);
+      result = await reverseGeocodeMappls(latitude, longitude);
     } catch {
       // Fallback to Nominatim if Mappls token fails or is restricted
     }
   }
-  return reverseGeocodeNominatim(latitude, longitude);
+  if (!result) {
+    result = await reverseGeocodeNominatim(latitude, longitude);
+  }
+  // Ensure English locality/city if GPS returned non-Latin script or omitted details when a pincode is available
+  if (result.pincode && (!result.city || hasNonLatin(result.label))) {
+    try {
+      const pinInfo = await lookupPincode(result.pincode);
+      if (pinInfo.city || pinInfo.area) return pinInfo;
+    } catch {
+      // keep existing result
+    }
+  }
+  return result;
 }
