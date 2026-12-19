@@ -18,6 +18,15 @@ export function assetUrl(src: string) {
   return /^https?:\/\//.test(src) ? src : `${API_ORIGIN}${src.startsWith('/') ? '' : '/'}${src}`;
 }
 
+const R2_CATEGORY_BASE = 'https://images.genietn.in/sevai/categories';
+
+/** Returns custom imageUrl if set, or the default Cloudflare R2 category photo. */
+export function categoryPhotoUrl(slug?: string | null, customUrl?: string | null) {
+  if (customUrl) return assetUrl(customUrl);
+  if (slug) return `${R2_CATEGORY_BASE}/${encodeURIComponent(slug)}.jpg`;
+  return '';
+}
+
 export class ApiError extends Error {
   constructor(
     public status: number,

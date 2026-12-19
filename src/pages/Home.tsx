@@ -8,7 +8,7 @@ import { CategoryTile, ServiceTile } from '../components/catalog';
 import { Skeleton } from '../components/ui';
 import { useCart } from '../context/cart';
 import { useCity } from '../context/city';
-import { api, assetUrl } from '../lib/api';
+import { api, assetUrl, categoryPhotoUrl } from '../lib/api';
 import { rupees } from '../lib/format';
 import { useDocumentTitle, useInView, useTilt } from '../lib/hooks';
 import type { Banner, Category, Service } from '../lib/types';
@@ -291,10 +291,17 @@ function Promises() {
 /* ---------------- Tiles ---------------- */
 
 function QuickTile({ service }: { service: Service }) {
+  const photo = categoryPhotoUrl(service.category?.slug, service.imageUrl);
   return (
     <Link to={`/c/${service.category?.slug}?s=${service.slug}`} className="group flex flex-col items-center gap-2 text-center" data-testid="quick-tile">
       <span className="relative grid aspect-[4/3] w-full place-items-center rounded-2xl bg-tile transition-colors duration-300 group-hover:bg-brand-soft">
-        <CategoryArt icon={service.category?.icon} className="w-[72%] transition-transform duration-300 group-hover:-translate-y-1" />
+        {photo ? (
+          <span className="size-full overflow-hidden rounded-2xl">
+            <img src={photo} alt={service.name} loading="lazy" decoding="async" className="size-full object-cover transition-transform duration-300 group-hover:scale-105" />
+          </span>
+        ) : (
+          <CategoryArt icon={service.category?.icon} className="w-[72%] transition-transform duration-300 group-hover:-translate-y-1" />
+        )}
         <span className="absolute -bottom-2 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-md border border-line-2 bg-white px-1.5 py-px text-[10.5px] font-semibold md:text-[11.5px]">
           {rupees(service.price)}
         </span>
@@ -306,10 +313,15 @@ function QuickTile({ service }: { service: Service }) {
 
 function SpotlightCard({ category }: { category: Category }) {
   const ref = useTilt<HTMLAnchorElement>(6);
+  const photo = categoryPhotoUrl(category.slug, category.imageUrl);
   return (
     <Link ref={ref} to={`/c/${category.slug}`} data-testid="spotlight-card" className="tilt group flex w-[230px] flex-none snap-start flex-col md:w-[260px]">
-      <span className="grid aspect-[5/4] place-items-center rounded-2xl bg-brand-mist transition-colors duration-300 group-hover:bg-brand-soft">
-        <CategoryArt icon={category.icon} className="pop-z w-[64%]" />
+      <span className="grid aspect-[5/4] place-items-center overflow-hidden rounded-2xl bg-brand-mist transition-colors duration-300 group-hover:bg-brand-soft">
+        {photo ? (
+          <img src={photo} alt={category.name} loading="lazy" decoding="async" className="size-full object-cover transition-transform duration-300 group-hover:scale-105" />
+        ) : (
+          <CategoryArt icon={category.icon} className="pop-z w-[64%]" />
+        )}
       </span>
       <span className="mt-3 text-[15px] font-semibold group-hover:text-brand">{category.name}</span>
       <span className="mt-0.5 line-clamp-1 text-[13px] text-mute">{category.tagline}</span>
