@@ -24,7 +24,7 @@ const R2_SERVICE_BASE = 'https://images.genietn.in/sevai/services';
 /** Returns custom imageUrl if set, or the default Cloudflare R2 category photo. */
 export function categoryPhotoUrl(slug?: string | null, customUrl?: string | null) {
   if (customUrl) return assetUrl(customUrl);
-  if (slug) return `${R2_CATEGORY_BASE}/${encodeURIComponent(slug)}.jpg`;
+  if (slug) return `${R2_CATEGORY_BASE}/${encodeURIComponent(slug)}.jpg?v=2`;
   return '';
 }
 
@@ -32,7 +32,7 @@ export function categoryPhotoUrl(slug?: string | null, customUrl?: string | null
 export function servicePhotoUrl(opts: { slug?: string; group?: string; categorySlug?: string | null; imageUrl?: string | null }) {
   if (opts.imageUrl) return assetUrl(opts.imageUrl);
   const key = `${opts.slug ?? ''} ${opts.group ?? ''}`.toLowerCase();
-  const svc = (name: string) => `${R2_SERVICE_BASE}/${name}.jpg`;
+  const svc = (name: string) => `${R2_SERVICE_BASE}/${name}.jpg?v=2`;
 
   if (key.includes('kid')) return svc('kids-haircut');
   if (key.includes('wax')) return svc('waxing');

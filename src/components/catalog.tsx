@@ -17,13 +17,15 @@ export function CategoryTile({ category }: { category: Category }) {
   const photo = categoryPhotoUrl(category.slug, category.imageUrl);
   return (
     <Link to={`/c/${category.slug}`} data-testid="category-tile" data-slug={category.slug} className="group flex flex-col items-center gap-2 text-center">
-      <span ref={ref} className="tilt relative grid aspect-[4/3] w-full place-items-center rounded-2xl bg-tile transition-colors duration-300 group-hover:bg-brand-soft">
+      <span ref={ref} className="tilt relative block aspect-[4/3] w-full rounded-2xl bg-tile transition-colors duration-300 group-hover:bg-brand-soft">
         {photo ? (
-          <span className="size-full overflow-hidden rounded-2xl">
+          <span className="absolute inset-0 overflow-hidden rounded-2xl">
             <img src={photo} alt={category.name} loading="lazy" decoding="async" className="size-full object-cover transition-transform duration-300 group-hover:scale-105" />
           </span>
         ) : (
-          <CategoryArt icon={category.icon} className="pop-z w-[78%]" />
+          <span className="grid size-full place-items-center">
+            <CategoryArt icon={category.icon} className="pop-z w-[78%]" />
+          </span>
         )}
         {badge && (
           <span
@@ -113,17 +115,19 @@ export function ServiceRow({ service, onDetails }: { service: Service; onDetails
         </button>
       </div>
       <div className="relative flex w-[112px] flex-none flex-col items-center md:w-[132px]">
-        <span className={clsx('grid aspect-square w-full place-items-center overflow-hidden rounded-2xl', artLook(service.slug).tone)}>
+        <span className={clsx('relative block aspect-square w-full overflow-hidden rounded-2xl', artLook(service.slug).tone)}>
           {servicePhotoUrl({ slug: service.slug, group: service.group, categorySlug: service.category?.slug, imageUrl: service.imageUrl }) ? (
             <img
               src={servicePhotoUrl({ slug: service.slug, group: service.group, categorySlug: service.category?.slug, imageUrl: service.imageUrl })}
               alt={service.name}
               loading="lazy"
               decoding="async"
-              className="size-full object-cover"
+              className="absolute inset-0 size-full object-cover"
             />
           ) : (
-            <ServiceArt service={service} className="w-[80%]" />
+            <span className="grid size-full place-items-center">
+              <ServiceArt service={service} className="w-[80%]" />
+            </span>
           )}
         </span>
         <div className="-mt-5">
@@ -140,11 +144,13 @@ export function ServiceTile({ service }: { service: Service }) {
   return (
     <article ref={ref} data-testid="service-tile" className="tilt flex w-[240px] flex-none snap-start flex-col md:w-[264px]">
       <Link to={`/c/${service.category?.slug}?s=${service.slug}`} className="group block">
-        <span className={clsx('relative grid aspect-[4/3] w-full place-items-center overflow-hidden rounded-2xl', artLook(service.slug).tone)}>
+        <span className={clsx('relative block aspect-[4/3] w-full overflow-hidden rounded-2xl', artLook(service.slug).tone)}>
           {photo ? (
-            <img src={photo} alt={service.name} loading="lazy" decoding="async" className="size-full object-cover transition-transform duration-300 group-hover:scale-105" />
+            <img src={photo} alt={service.name} loading="lazy" decoding="async" className="absolute inset-0 size-full object-cover transition-transform duration-300 group-hover:scale-105" />
           ) : (
-            <ServiceArt service={service} className="pop-z w-[66%]" />
+            <span className="grid size-full place-items-center">
+              <ServiceArt service={service} className="pop-z w-[66%]" />
+            </span>
           )}
           {service.mrp > service.price && (
             <span className="absolute left-3 top-3 rounded-md bg-white px-1.5 py-0.5 text-[11px] font-semibold text-ok">
@@ -174,11 +180,13 @@ export function ServiceSheet({ service, onClose }: { service: Service | null; on
     <Modal open={!!service} onClose={onClose} title={service?.name ?? ''} variant="side" footer={service && <SheetFooter service={service} />}>
       {service && (
         <div className="space-y-6">
-          <div className="grid aspect-[16/9] place-items-center overflow-hidden rounded-2xl bg-tile">
+          <div className="relative aspect-[16/9] w-full overflow-hidden rounded-2xl bg-tile">
             {servicePhotoUrl({ slug: service.slug, group: service.group, categorySlug: service.category?.slug, imageUrl: service.imageUrl }) ? (
-              <img src={servicePhotoUrl({ slug: service.slug, group: service.group, categorySlug: service.category?.slug, imageUrl: service.imageUrl })} alt={service.name} className="size-full object-cover" />
+              <img src={servicePhotoUrl({ slug: service.slug, group: service.group, categorySlug: service.category?.slug, imageUrl: service.imageUrl })} alt={service.name} className="absolute inset-0 size-full object-cover" />
             ) : (
-              <CategoryArt icon={service.category?.icon} className="w-[46%]" />
+              <div className="grid size-full place-items-center">
+                <CategoryArt icon={service.category?.icon} className="w-[46%]" />
+              </div>
             )}
           </div>
           <div className="flex flex-wrap items-center gap-3">
