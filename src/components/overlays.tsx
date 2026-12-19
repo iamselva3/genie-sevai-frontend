@@ -8,7 +8,7 @@ import { useAuth } from '../context/auth';
 import { useCart } from '../context/cart';
 import { useCity } from '../context/city';
 import { useUi } from '../context/ui';
-import { api } from '../lib/api';
+import { api, categoryPhotoUrl, servicePhotoUrl } from '../lib/api';
 import { rupees } from '../lib/format';
 import { GoogleCancelled, googleAccessToken, googleReady, loadGoogle } from '../lib/google';
 import { useDebounced, useScrollLock } from '../lib/hooks';
@@ -337,11 +337,22 @@ function SearchOverlay() {
               <p className="mb-3 mt-8 text-[12px] font-bold uppercase tracking-wider text-mute">Categories</p>
               <div className="grid gap-2 sm:grid-cols-2">
                 {(categories.data?.categories ?? []).map((c) => {
-                  const Icon = categoryIcon(c.icon);
+                  const photo = categoryPhotoUrl(c.slug, c.imageUrl);
                   return (
                     <button key={c.slug} type="button" onClick={() => go(`/c/${c.slug}`)} className="flex items-center gap-3 rounded-2xl p-2 text-left hover:bg-white">
-                      <span className="block-icon size-10 rounded-xl shadow-none">
-                        <Icon className="size-5" aria-hidden />
+                      <span className="relative block size-10 flex-none overflow-hidden rounded-xl bg-tile">
+                        {photo ? (
+                          <img src={photo} alt={c.name} className="size-full object-cover" />
+                        ) : (
+                          (() => {
+                            const Icon = categoryIcon(c.icon);
+                            return (
+                              <span className="grid size-full place-items-center">
+                                <Icon className="size-5" aria-hidden />
+                              </span>
+                            );
+                          })()
+                        )}
                       </span>
                       <span className="text-[15px] font-semibold">{c.name}</span>
                     </button>
@@ -367,11 +378,19 @@ function SearchOverlay() {
                   </button>
                 </li>
               ))}
-              {services.map((s, i) => (
+              {services.map((s, i) => {
+                const photo = servicePhotoUrl({ slug: s.slug, group: s.group, categorySlug: s.category?.slug, imageUrl: s.imageUrl });
+                return (
                 <li key={s.id}>
                   <button type="button" onClick={() => go(`/c/${s.category?.slug}?s=${s.slug}`)} className="flex w-full items-center gap-3 rounded-2xl p-3 text-left hover:bg-white">
-                    <span className="grid size-12 flex-none place-items-center rounded-xl bg-tile">
-                      <CategoryArt icon={s.category?.icon} className="w-[86%]" />
+                    <span className="relative block size-12 flex-none overflow-hidden rounded-xl bg-tile">
+                      {photo ? (
+                        <img src={photo} alt={s.name} className="size-full object-cover" />
+                      ) : (
+                        <span className="grid size-full place-items-center">
+                          <CategoryArt icon={s.category?.icon} className="w-[86%]" />
+                        </span>
+                      )}
                     </span>
                     <span className="min-w-0 flex-1">
                       <span className="block truncate font-semibold">{s.name}</span>
@@ -382,7 +401,8 @@ function SearchOverlay() {
                     {i === 0 && <CornerDownLeft className="size-4 text-mute" aria-hidden />}
                   </button>
                 </li>
-              ))}
+                );
+              })}
             </ul>
           )}
         </div>

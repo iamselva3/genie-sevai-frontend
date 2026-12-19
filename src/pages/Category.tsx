@@ -7,7 +7,7 @@ import { ServiceRow, ServiceSheet } from '../components/catalog';
 import { Button, Empty, Skeleton, Stepper } from '../components/ui';
 import { useCart } from '../context/cart';
 import { useCity } from '../context/city';
-import { api, ApiError } from '../lib/api';
+import { api, ApiError, categoryPhotoUrl } from '../lib/api';
 import { duration, rupees } from '../lib/format';
 import { useDocumentTitle } from '../lib/hooks';
 import { CategoryArt } from '../components/art';
@@ -87,8 +87,14 @@ export default function CategoryPage() {
         </Link>
         <div className="mt-5 flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
           <div className="flex items-start gap-5">
-            <span className="grid size-[72px] flex-none place-items-center rounded-2xl bg-tile md:size-24">
-              <CategoryArt icon={data.category.icon} className="w-[84%]" />
+            <span className="relative block size-[72px] flex-none overflow-hidden rounded-2xl bg-tile md:size-24">
+              {categoryPhotoUrl(data.category.slug, data.category.imageUrl) ? (
+                <img src={categoryPhotoUrl(data.category.slug, data.category.imageUrl)} alt={data.category.name} className="size-full object-cover" />
+              ) : (
+                <span className="grid size-full place-items-center">
+                  <CategoryArt icon={data.category.icon} className="w-[84%]" />
+                </span>
+              )}
             </span>
             <div>
               {data ? (
