@@ -2,7 +2,7 @@ import clsx from 'clsx';
 import { Check, Clock, Info, Plus, ShieldCheck, X } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { useCart } from '../context/cart';
-import { categoryPhotoUrl } from '../lib/api';
+import { categoryPhotoUrl, servicePhotoUrl } from '../lib/api';
 import { compact, duration, rupees } from '../lib/format';
 import { useTilt } from '../lib/hooks';
 import type { Category, Service } from '../lib/types';
@@ -114,9 +114,9 @@ export function ServiceRow({ service, onDetails }: { service: Service; onDetails
       </div>
       <div className="relative flex w-[112px] flex-none flex-col items-center md:w-[132px]">
         <span className={clsx('grid aspect-square w-full place-items-center overflow-hidden rounded-2xl', artLook(service.slug).tone)}>
-          {categoryPhotoUrl(service.category?.slug, service.imageUrl) ? (
+          {servicePhotoUrl({ slug: service.slug, group: service.group, categorySlug: service.category?.slug, imageUrl: service.imageUrl }) ? (
             <img
-              src={categoryPhotoUrl(service.category?.slug, service.imageUrl)}
+              src={servicePhotoUrl({ slug: service.slug, group: service.group, categorySlug: service.category?.slug, imageUrl: service.imageUrl })}
               alt={service.name}
               loading="lazy"
               decoding="async"
@@ -136,7 +136,7 @@ export function ServiceRow({ service, onDetails }: { service: Service; onDetails
 
 export function ServiceTile({ service }: { service: Service }) {
   const ref = useTilt<HTMLElement>(6);
-  const photo = categoryPhotoUrl(service.category?.slug, service.imageUrl);
+  const photo = servicePhotoUrl({ slug: service.slug, group: service.group, categorySlug: service.category?.slug, imageUrl: service.imageUrl });
   return (
     <article ref={ref} data-testid="service-tile" className="tilt flex w-[240px] flex-none snap-start flex-col md:w-[264px]">
       <Link to={`/c/${service.category?.slug}?s=${service.slug}`} className="group block">
@@ -175,8 +175,8 @@ export function ServiceSheet({ service, onClose }: { service: Service | null; on
       {service && (
         <div className="space-y-6">
           <div className="grid aspect-[16/9] place-items-center overflow-hidden rounded-2xl bg-tile">
-            {categoryPhotoUrl(service.category?.slug, service.imageUrl) ? (
-              <img src={categoryPhotoUrl(service.category?.slug, service.imageUrl)} alt={service.name} className="size-full object-cover" />
+            {servicePhotoUrl({ slug: service.slug, group: service.group, categorySlug: service.category?.slug, imageUrl: service.imageUrl }) ? (
+              <img src={servicePhotoUrl({ slug: service.slug, group: service.group, categorySlug: service.category?.slug, imageUrl: service.imageUrl })} alt={service.name} className="size-full object-cover" />
             ) : (
               <CategoryArt icon={service.category?.icon} className="w-[46%]" />
             )}

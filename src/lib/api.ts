@@ -19,12 +19,46 @@ export function assetUrl(src: string) {
 }
 
 const R2_CATEGORY_BASE = 'https://images.genietn.in/sevai/categories';
+const R2_SERVICE_BASE = 'https://images.genietn.in/sevai/services';
 
 /** Returns custom imageUrl if set, or the default Cloudflare R2 category photo. */
 export function categoryPhotoUrl(slug?: string | null, customUrl?: string | null) {
   if (customUrl) return assetUrl(customUrl);
   if (slug) return `${R2_CATEGORY_BASE}/${encodeURIComponent(slug)}.jpg`;
   return '';
+}
+
+/** Returns custom imageUrl if set, or a service-specific Cloudflare R2 photo matching the service name/group. */
+export function servicePhotoUrl(opts: { slug?: string; group?: string; categorySlug?: string | null; imageUrl?: string | null }) {
+  if (opts.imageUrl) return assetUrl(opts.imageUrl);
+  const key = `${opts.slug ?? ''} ${opts.group ?? ''}`.toLowerCase();
+  const svc = (name: string) => `${R2_SERVICE_BASE}/${name}.jpg`;
+
+  if (key.includes('kid')) return svc('kids-haircut');
+  if (key.includes('wax')) return svc('waxing');
+  if (key.includes('mani') || key.includes('pedi')) return svc('manipedi');
+  if (key.includes('facial') || key.includes('cleanup') || key.includes('de-tan')) {
+    return opts.categorySlug === 'grooming-men' ? svc('men-facial') : svc('facial');
+  }
+  if (key.includes('massage')) return svc('head-massage');
+  if (key.includes('colour') || key.includes('color')) return svc('hair-colour');
+  if (key.includes('bathroom')) return svc('bathroom-clean');
+  if (key.includes('kitchen') || key.includes('chimney')) return svc('kitchen-clean');
+  if (key.includes('sofa') || key.includes('carpet')) return svc('sofa-clean');
+  if (key.includes('refrigerator')) return svc('refrigerator');
+  if (key.includes('purifier') || key.includes('ro-')) return svc('water-purifier');
+  if (key.includes('microwave')) return svc('microwave');
+  if (key.includes('fan')) return svc('ceiling-fan');
+  if (key.includes('light') || key.includes('tubelight')) return svc('lighting');
+  if (key.includes('inverter') || key.includes('switch') || key.includes('wiring')) return svc('inverter');
+  if (key.includes('tap') || key.includes('shower') || key.includes('drain') || key.includes('blockage')) return svc('tap-faucet');
+  if (key.includes('toilet') || key.includes('flush')) return svc('toilet');
+  if (key.includes('tank')) return svc('water-tank');
+  if (key.includes('door')) return svc('door-lock');
+  if (key.includes('tv')) return svc('tv-mount');
+  if (key.includes('curtain')) return svc('curtain-rod');
+  if (key.includes('polish')) return svc('wood-polish');
+  return categoryPhotoUrl(opts.categorySlug, opts.imageUrl);
 }
 
 export class ApiError extends Error {

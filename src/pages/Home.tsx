@@ -8,7 +8,7 @@ import { CategoryTile, ServiceTile } from '../components/catalog';
 import { Skeleton } from '../components/ui';
 import { useCart } from '../context/cart';
 import { useCity } from '../context/city';
-import { api, assetUrl, categoryPhotoUrl } from '../lib/api';
+import { api, assetUrl, categoryPhotoUrl, servicePhotoUrl } from '../lib/api';
 import { rupees } from '../lib/format';
 import { useDocumentTitle, useInView, useTilt } from '../lib/hooks';
 import type { Banner, Category, Service } from '../lib/types';
@@ -291,7 +291,7 @@ function Promises() {
 /* ---------------- Tiles ---------------- */
 
 function QuickTile({ service }: { service: Service }) {
-  const photo = categoryPhotoUrl(service.category?.slug, service.imageUrl);
+  const photo = servicePhotoUrl({ slug: service.slug, group: service.group, categorySlug: service.category?.slug, imageUrl: service.imageUrl });
   return (
     <Link to={`/c/${service.category?.slug}?s=${service.slug}`} className="group flex flex-col items-center gap-2 text-center" data-testid="quick-tile">
       <span className="relative grid aspect-[4/3] w-full place-items-center rounded-2xl bg-tile transition-colors duration-300 group-hover:bg-brand-soft">
