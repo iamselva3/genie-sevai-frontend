@@ -130,7 +130,7 @@ export function ServiceRow({ service, onDetails }: { service: Service; onDetails
             </span>
           )}
         </span>
-        <div className="-mt-5">
+        <div className="relative z-10 -mt-5">
           <AddControl service={service} size="sm" />
         </div>
       </div>
