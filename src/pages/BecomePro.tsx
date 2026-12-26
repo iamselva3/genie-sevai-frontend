@@ -55,12 +55,12 @@ export default function BecomePro() {
     <div className="mx-auto max-w-[1240px] px-4 pt-6 md:px-8 md:pt-10">
       <div className="grid gap-10 lg:grid-cols-[1fr_480px]">
         <div>
-          <p className="font-mono text-[12px] font-semibold uppercase tracking-[0.2em] text-mute">Genie Sevai for professionals</p>
+          <p className="font-mono text-[12px] font-semibold uppercase tracking-[0.2em] text-mute">GenieOne for professionals</p>
           <h1 className="display mt-3 text-[34px] font-semibold md:text-[48px]">
             Your skill. <br />
             <span className="mark">Your hours.</span>
           </h1>
-          <p className="mt-6 max-w-lg text-[17px] text-ink/75">Join hundreds of cleaners, beauticians, electricians and technicians who get steady jobs near home through Genie Sevai.</p>
+          <p className="mt-6 max-w-lg text-[17px] text-ink/75">Join hundreds of cleaners, beauticians, electricians and technicians who get steady jobs near home through GenieOne.</p>
           <div className="mt-10 grid gap-3 sm:grid-cols-3">
             {[
               { icon: BadgeIndianRupee, title: 'Weekly payouts', text: 'Keep what you earn, paid every week.' },

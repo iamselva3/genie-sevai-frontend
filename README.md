@@ -1,6 +1,6 @@
-# Genie Sevai — customer web app
+# GenieOne — customer web app
 
-The customer website for **Genie Sevai**, a home-services platform. Customers can book verified professionals for cleaning, salon, AC repair, plumbing, electrical work and more. They pick a slot and pay after the job.
+The customer website for **GenieOne**, a home-services platform. Customers can book verified professionals for cleaning, salon, AC repair, plumbing, electrical work and more. They pick a slot and pay after the job.
 
 | Repo | What |
 | --- | --- |
@@ -10,11 +10,7 @@ The customer website for **Genie Sevai**, a home-services platform. Customers ca
 
 Stack: React 18, Vite, Tailwind CSS v4, TanStack Query and React Router. Fonts are self-hosted, and the 3D effects are pure CSS.
 
-> **Branch `design-v2`** is an alternative look for the same app.
-> - The interface is black and white: logo, buttons, navigation and text. The content carries the colour: each category has its own colourful soft-3D illustration, and the offer banners use solid colours or photos that the team uploads.
-> - Soft cards and shadows, and one clean sans font (Geist).
-> - The layout is a familiar home-services structure: the header shows the next free slot and your address; the left side has a category grid; the right side has offer banners and promises; a pill nav sits at the bottom.
-> - It uses the same API, routes and tests as `main`. Only the presentation differs.
+The customer website on `design-v2` uses midnight navy, slate, white and champagne gold. The previous design is preserved on `backup/sevai-before-genieone`.
 
 ## Run
 
@@ -41,9 +37,7 @@ Host `dist/` as a static site with an SPA fallback, so unknown paths serve `inde
 ## What's inside
 
 - **Splash screen** (`index.html`): plain HTML/CSS, so it is the first paint. It plays once per session.
-  - On black, the Genie lamp spins in on a 3D axis, its smoke draws a house roof and sparkles pop.
-  - "Genie" rises letter by letter, the smile draws, and the "Sevai" tag lands.
-  - The screen then splits open onto the app.
+  - The GO monogram and house illustration fade into the home screen. Customers can tap to skip.
 - **Header**: logo; "Next slot ‹time›" (the earliest free slot, live from the API) with your saved address (tap to change city); a wide search bar (Ctrl/⌘K); cart and account. A floating pill navigation sits at the bottom.
 - **Home**:
   - "What do you need help with?" grid of illustrated category tiles with "from ₹" badges, plus quick fixes under ₹500.
@@ -62,18 +56,13 @@ Host `dist/` as a static site with an SPA fallback, so unknown paths serve `inde
 - **Booking flow**: category → service sheet → cart (one category at a time, coupons, server-side prices) → Continue with Google (the mobile number is asked once, for the professional) → address → live slots → pay after service → confirmation.
 - **Bookings**: live status, a 4-digit service PIN, the assigned professional, reschedule, cancel and rating.
 - **Other pages**: account, help desk, become a professional, terms and privacy.
-- **Design rules**: a black and white interface with colourful content, and no gradients (a test enforces this). No browser `alert`/`confirm` pop-ups.
-
 ## Brand
 
-The logo is a Genie-style magic lamp whose smoke rises to draw a house roof. The wordmark is "Genie" with the Genie smile underneath and "Sevai" on a tag. On this branch it is drawn in black and white. It lives in:
-- `src/components/shell.tsx` (`LogoMark`, `Wordmark`)
-- `public/favicon.svg`
-- the splash screen in `index.html`
+The shared GO monogram lives in `public/favicon.svg`. The splash and homepage use the same house illustration from `public/genieone-home.webp`. Colour tokens live in `src/index.css`.
 
 ## End-to-end tests (`e2e/`)
 
-There are 30 Playwright tests, run on desktop Chrome and a Pixel 7. They start all three apps themselves: the API on a fresh in-memory MongoDB, and production builds of this app and the admin panel. They expect the other repos cloned next to this one:
+The Playwright tests run on desktop Chrome and an emulated Pixel 7. They start all three apps themselves: the API on a fresh in-memory MongoDB, and production builds of this app and the admin panel. They expect the other repos cloned next to this one:
 
 ```
 some-folder/

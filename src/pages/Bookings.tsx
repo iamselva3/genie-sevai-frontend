@@ -38,7 +38,7 @@ export default function Bookings() {
   return (
     <div className="mx-auto max-w-[1240px] px-4 pt-6 md:px-8 md:pt-10">
       <h1 className="display text-[26px] font-semibold md:text-[34px]">Bookings</h1>
-      <div className="mt-6 inline-flex rounded-full border border-line-2 bg-white p-1" role="tablist" aria-label="Booking lists">
+      <div className="mt-6 inline-flex rounded-full border border-line-2 bg-surface p-1" role="tablist" aria-label="Booking lists">
         {(['upcoming', 'past'] as const).map((t) => (
           <button
             key={t}
@@ -46,7 +46,7 @@ export default function Bookings() {
             role="tab"
             aria-selected={tab === t}
             onClick={() => setTab(t)}
-            className={clsx('h-10 rounded-full px-5 text-[14px] font-semibold transition-colors', tab === t ? 'bg-brand text-white' : 'text-ink')}
+            className={clsx('h-10 rounded-full px-5 text-[14px] font-semibold transition-colors', tab === t ? 'bg-brand text-paper' : 'text-ink')}
           >
             {t === 'upcoming' ? 'Upcoming' : 'Past'}
             {t === 'upcoming' && upcoming.length > 0 && ` (${upcoming.length})`}

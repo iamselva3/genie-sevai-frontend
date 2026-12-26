@@ -68,7 +68,7 @@ export default function BookingDetail() {
 
       {isNew && booking.status === 'pending' && (
         <div className="mt-5 flex items-center gap-5 rounded-[26px] border border-line-2 bg-brand-soft p-5 md:p-7" data-testid="booking-confirmed">
-          <span className="badge-flip grid size-16 flex-none place-items-center rounded-full border border-line-2 bg-brand text-brand-light md:size-20">
+          <span className="badge-flip grid size-16 flex-none place-items-center rounded-full border border-line-2 bg-brand text-paper md:size-20">
             <Check className="size-8 md:size-10" strokeWidth={3} aria-hidden />
           </span>
           <div>
@@ -95,7 +95,7 @@ export default function BookingDetail() {
       <div className="mt-8 grid gap-6 lg:grid-cols-[1fr_380px]">
         <div className="min-w-0 space-y-5">
           {booking.pin && (
-            <section className="flex flex-col gap-4 rounded-[22px] border border-line-2 bg-brand p-5 text-white md:flex-row md:items-center md:justify-between md:p-7" aria-label="Service PIN">
+            <section className="flex flex-col gap-4 rounded-[22px] border border-line-2 bg-surface p-5 text-ink md:flex-row md:items-center md:justify-between md:p-7" aria-label="Service PIN">
               <div>
                 <p className="text-[12px] font-bold uppercase tracking-wider text-brand-light">Your service PIN</p>
                 <p className="mt-1 max-w-xs text-[14px] text-mute-2">Share it only when your pro arrives. Work starts after they enter it.</p>
@@ -125,7 +125,7 @@ export default function BookingDetail() {
                 </p>
               </div>
               {['assigned', 'on_the_way', 'in_progress'].includes(booking.status) && (
-                <a href={`tel:+91${booking.professional.phone}`} aria-label={`Call ${booking.professional.name}`} className="grid size-12 flex-none place-items-center rounded-xl bg-brand text-white">
+                <a href={`tel:+91${booking.professional.phone}`} aria-label={`Call ${booking.professional.name}`} className="grid size-12 flex-none place-items-center rounded-xl bg-brand text-paper">
                   <Phone className="size-5" aria-hidden />
                 </a>
               )}
@@ -309,7 +309,7 @@ function ReviewCard({ booking, onDone }: { booking: Booking; onDone: (b: Booking
       <div className="mt-5">
         <StarInput value={rating} onChange={setRating} />
       </div>
-      <TextArea className="mt-4 [&_textarea]:bg-white" label="Anything to add? (optional)" value={comment} onChange={(e) => setComment(e.target.value)} maxLength={1000} />
+      <TextArea className="mt-4 [&_textarea]:bg-surface" label="Anything to add? (optional)" value={comment} onChange={(e) => setComment(e.target.value)} maxLength={1000} />
       {m.error && <div className="mt-3"><FormError>{(m.error as Error).message}</FormError></div>}
       <Button className="mt-4" disabled={!rating} busy={m.isPending} onClick={() => m.mutate()}>
         Submit rating

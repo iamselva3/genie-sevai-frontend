@@ -32,7 +32,7 @@ export default function Explore() {
           value={text}
           onChange={(e) => setText(e.target.value)}
           placeholder="Search for a service"
-          className="h-14 w-full rounded-full border border-line-2 bg-white pl-14 pr-5 text-[16px] font-medium shadow-block outline-none focus:shadow-block-md"
+          className="h-14 w-full rounded-full border border-line-2 bg-surface pl-14 pr-5 text-[16px] font-medium shadow-block outline-none focus:shadow-block-md"
         />
       </div>
 

@@ -1,3 +1,4 @@
+import { CatalogPhoto } from '../components/CatalogPhoto';
 import { useQuery } from '@tanstack/react-query';
 import clsx from 'clsx';
 import { ArrowLeft, ArrowRight, CalendarCheck, Check, KeyRound, MousePointerClick, Wallet } from 'lucide-react';
@@ -38,10 +39,10 @@ function Shelf({
         <h2 className="text-[22px] font-semibold tracking-[-0.02em] md:text-[28px]">{title}</h2>
         <div className="flex items-center gap-2">
           {action}
-          <button type="button" aria-label="Scroll left" onClick={() => scroll(-1)} className="hidden size-9 place-items-center rounded-full border border-line-2 bg-white hover:border-ink-3 md:grid">
+          <button type="button" aria-label="Scroll left" onClick={() => scroll(-1)} className="hidden size-9 place-items-center rounded-full border border-line-2 bg-surface hover:border-ink-3 md:grid">
             <ArrowLeft className="size-4" aria-hidden />
           </button>
-          <button type="button" aria-label="Scroll right" onClick={() => scroll(1)} className="hidden size-9 place-items-center rounded-full border border-line-2 bg-white hover:border-ink-3 md:grid">
+          <button type="button" aria-label="Scroll right" onClick={() => scroll(1)} className="hidden size-9 place-items-center rounded-full border border-line-2 bg-surface hover:border-ink-3 md:grid">
             <ArrowRight className="size-4" aria-hidden />
           </button>
         </div>
@@ -60,7 +61,7 @@ function PriceSeal({ price, mrp, dark }: { price: number; mrp: number; dark?: bo
     <span
       className={clsx(
         'absolute right-[4%] top-[8%] z-10 grid size-[74px] rotate-[-8deg] place-items-center rounded-full text-center leading-none shadow-block md:size-[92px]',
-        dark ? 'bg-white text-ink' : 'bg-ink text-white',
+        dark ? 'bg-surface text-ink' : 'bg-paper text-white',
       )}
     >
       <span>
@@ -151,7 +152,7 @@ function BannerSlide({ banner, first, onCoupon }: { banner: Banner; first: boole
             onCoupon={onCoupon}
             className={clsx(
               'mt-3.5 inline-flex h-10 items-center gap-2 rounded-xl px-4 text-[14px] font-semibold transition-transform active:scale-[0.98] md:mt-4 md:h-11 md:px-5',
-              light ? 'bg-white text-ink' : 'bg-ink text-white',
+              light ? 'bg-surface text-ink' : 'bg-paper text-white',
             )}
           >
             {banner.ctaLabel} <ArrowRight className="size-4" aria-hidden />
@@ -221,7 +222,7 @@ function OfferBanners({ banners }: { banners: Banner[] }) {
             style={{ backgroundColor: b.background }}
             className={clsx(
               'promo-slide overflow-hidden rounded-3xl p-5 sm:p-7 md:p-9',
-              b.textTone === 'light' ? 'text-white' : 'text-ink',
+              b.textTone === 'light' ? 'text-white' : 'text-paper',
               n === current && 'is-active',
               count > 1 && n === prev && n !== current && 'is-prev',
             )}
@@ -260,9 +261,9 @@ const PROMISES = ['Trained, background-verified professionals', 'Fixed prices, s
 function ShieldBadge() {
   return (
     <svg viewBox="0 0 40 44" className="h-10 w-9 flex-none" aria-hidden>
-      <path d="M20 2 36 8v12c0 11-7 18-16 22C11 38 4 31 4 20V8Z" fill="#FFD400" />
-      <path d="M20 2 36 8v12c0 11-7 18-16 22Z" fill="#E5BE00" />
-      <path d="m12.5 21.5 5.2 5.2 10-11" fill="none" stroke="#291D00" strokeWidth="3.4" strokeLinecap="round" strokeLinejoin="round" />
+      <path d="M20 2 36 8v12c0 11-7 18-16 22C11 38 4 31 4 20V8Z" fill="#D6B46A" />
+      <path d="M20 2 36 8v12c0 11-7 18-16 22Z" fill="#BC9654" />
+      <path d="m12.5 21.5 5.2 5.2 10-11" fill="none" stroke="#071B3A" strokeWidth="3.4" strokeLinecap="round" strokeLinejoin="round" />
     </svg>
   );
 }
@@ -297,14 +298,14 @@ function QuickTile({ service }: { service: Service }) {
       <span className="relative block aspect-[4/3] w-full rounded-2xl bg-tile transition-colors duration-300 group-hover:bg-brand-soft">
         {photo ? (
           <span className="absolute inset-0 overflow-hidden rounded-2xl">
-            <img src={photo} alt={service.name} loading="lazy" decoding="async" className="size-full object-cover transition-transform duration-300 group-hover:scale-105" />
+            <CatalogPhoto icon={service.category?.icon} src={photo} alt={service.name} loading="lazy" decoding="async" className="size-full object-cover transition-transform duration-300 group-hover:scale-105" />
           </span>
         ) : (
           <span className="grid size-full place-items-center">
             <CategoryArt icon={service.category?.icon} className="w-[72%] transition-transform duration-300 group-hover:-translate-y-1" />
           </span>
         )}
-        <span className="absolute -bottom-2 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-md border border-line-2 bg-white px-1.5 py-px text-[10.5px] font-semibold md:text-[11.5px]">
+        <span className="absolute -bottom-2 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-md border border-line-2 bg-surface px-1.5 py-px text-[10.5px] font-semibold md:text-[11.5px]">
           {rupees(service.price)}
         </span>
       </span>
@@ -320,7 +321,7 @@ function SpotlightCard({ category }: { category: Category }) {
     <Link ref={ref} to={`/c/${category.slug}`} data-testid="spotlight-card" className="tilt group flex w-[230px] flex-none snap-start flex-col md:w-[260px]">
       <span className="relative block aspect-[5/4] w-full overflow-hidden rounded-2xl bg-brand-mist transition-colors duration-300 group-hover:bg-brand-soft">
         {photo ? (
-          <img src={photo} alt={category.name} loading="lazy" decoding="async" className="absolute inset-0 size-full object-cover transition-transform duration-300 group-hover:scale-105" />
+          <CatalogPhoto icon={category.icon} src={photo} alt={category.name} loading="lazy" decoding="async" className="absolute inset-0 size-full object-cover transition-transform duration-300 group-hover:scale-105" />
         ) : (
           <span className="grid size-full place-items-center">
             <CategoryArt icon={category.icon} className="pop-z w-[64%]" />
@@ -359,14 +360,22 @@ export default function Home() {
     <>
       {/* Full height while loading, so the shelves below never start on screen and then jump. */}
       <section className={clsx('mx-auto max-w-[1320px] px-4 pt-6 md:px-8 md:pt-10', loading && 'min-h-[100dvh]')}>
+        <div className="mb-8 grid items-center gap-4 border-b border-line pb-6 text-center md:grid-cols-[1fr_1.15fr] md:pb-9 md:text-left">
+          <div className="md:pl-5">
+            <img src="/favicon.svg" width="96" height="62" className="mx-auto w-20 md:mx-0 md:w-24" alt="" />
+            <p className="mt-1 text-3xl font-medium tracking-tight md:text-5xl">GenieOne</p>
+            <h1 className="mt-4 text-xl font-medium leading-tight text-ink-2 md:mt-6 md:text-3xl">Home services, booked in seconds</h1>
+            <a href="#service-categories" className="mt-6 hidden items-center gap-2 rounded-full bg-brand px-5 py-3 font-semibold text-paper md:inline-flex">
+              Find a service <ArrowRight className="size-4" aria-hidden />
+            </a>
+          </div>
+          <img src="/genieone-home.webp" alt="" width="1080" height="720" fetchPriority="high" className="mx-auto w-full max-w-[580px] rounded-3xl" />
+        </div>
         <div className="grid items-start gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.02fr)] lg:gap-14">
           <div>
-            <h1 className="text-[28px] font-semibold leading-[1.12] tracking-[-0.03em] md:text-[38px]">
-              Home services, <span className="text-mute">booked in seconds</span>
-            </h1>
-            <div className="card-soft mt-5 p-5 md:mt-7 md:p-7">
+            <div id="service-categories" className="scroll-mt-4">
               <h2 className="text-[17px] font-medium text-mute md:text-[19px]">What do you need help with?</h2>
-              <div className="mt-5 grid grid-cols-2 gap-x-3 gap-y-6 sm:grid-cols-3 md:gap-x-4 md:gap-y-8" data-testid="category-grid">
+              <div className="mt-5 grid grid-cols-3 gap-x-3 gap-y-6 md:gap-x-4 md:gap-y-8" data-testid="category-grid">
                 {loading
                   ? Array.from({ length: 12 }, (_, i) => (
                       <div key={i} className="flex flex-col items-center gap-2">
@@ -400,7 +409,7 @@ export default function Home() {
             </div>
           </div>
 
-          <div className="space-y-8 lg:pt-[60px]">
+          <div className="space-y-8 lg:pt-11">
             {loading ? (
               <Skeleton className="h-[200px] rounded-3xl sm:h-[240px] md:h-[300px]" />
             ) : (
@@ -450,14 +459,14 @@ export default function Home() {
       <section className="lazy-section mx-auto max-w-[1320px] px-4 pt-16 md:px-8 md:pt-20" aria-labelledby="how-title">
         <div className="rounded-3xl bg-brand-mist p-6 md:p-10">
           <h2 id="how-title" className="text-[22px] font-semibold tracking-[-0.02em] md:text-[28px]">
-            How Genie Sevai works
+            How GenieOne works
           </h2>
           <ol className="mt-7 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
             {STEPS.map(({ icon: Icon, title, text }, i) => (
               <li key={title} className="flex gap-4">
-                <span className="relative grid size-12 flex-none place-items-center rounded-2xl bg-white text-brand shadow-block">
+                <span className="relative grid size-12 flex-none place-items-center rounded-2xl bg-surface text-brand shadow-block">
                   <Icon className="size-5" aria-hidden />
-                  <span className="absolute -right-1.5 -top-1.5 grid size-5 place-items-center rounded-full bg-sun text-[11px] font-bold text-ink">{i + 1}</span>
+                  <span className="absolute -right-1.5 -top-1.5 grid size-5 place-items-center rounded-full bg-sun text-[11px] font-bold text-paper">{i + 1}</span>
                 </span>
                 <span>
                   <span className="block text-[15.5px] font-semibold">{title}</span>

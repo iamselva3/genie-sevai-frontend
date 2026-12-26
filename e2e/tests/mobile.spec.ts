@@ -16,9 +16,11 @@ test.describe('phone layout', () => {
   test('no page scrolls sideways', async ({ page, request }) => {
     const customer = await createCustomer(request, 'Phone Tester');
     await useCustomerSession(page, customer.token);
-    for (const path of ['/', '/explore', '/c/cleaning', '/c/salon-women', '/cart', '/bookings', '/account', '/help', '/pro', '/terms']) {
+    for (const path of ['/', '/explore', '/c/cleaning', '/c/salon-women', '/cart', '/bookings', '/account', '/help', '/pro', '/terms', '/privacy', '/missing-page']) {
       await page.goto(path);
       await page.waitForLoadState('networkidle');
+      await expect(page).toHaveTitle(/GenieOne/);
+      await expect(page.locator('body')).toHaveCSS('background-color', 'rgb(7, 27, 58)');
       // clientWidth, not innerWidth: a too-wide page makes phones zoom out, which grows innerWidth too.
       const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
       expect(overflow, `horizontal overflow on ${path}`).toBeLessThanOrEqual(0);

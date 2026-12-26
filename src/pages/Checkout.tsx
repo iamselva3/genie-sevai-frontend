@@ -20,7 +20,7 @@ function Step({ n, title, done, children }: { n: number; title: string; done?: b
   return (
     <section className="card-soft p-5 md:p-7" aria-labelledby={`step-${n}`}>
       <div className="mb-5 flex items-center gap-3">
-        <span className={clsx('grid size-8 place-items-center rounded-full border border-line-2 text-[13px] font-bold', done ? 'bg-brand text-white' : 'bg-brand-soft')}>
+        <span className={clsx('grid size-8 place-items-center rounded-full border border-line-2 text-[13px] font-bold', done ? 'bg-brand text-paper' : 'bg-brand-soft')}>
           {done ? <Check className="size-4" strokeWidth={3} aria-hidden /> : n}
         </span>
         <h2 id={`step-${n}`} className="text-[20px] font-semibold tracking-[-0.02em]">
@@ -153,7 +153,7 @@ function CityCheckout() {
                         onClick={() => setAddressId(a.id)}
                         className={clsx(
                           'flex items-start gap-3 rounded-2xl border p-4 text-left transition-all',
-                          addressId === a.id ? 'border-line-2 bg-brand-soft shadow-block' : 'border-line-2 bg-white hover:border-line-2',
+                          addressId === a.id ? 'border-line-2 bg-brand-soft shadow-block' : 'border-line-2 bg-surface hover:border-line-2',
                         )}
                       >
                         <MapPin className="mt-0.5 size-4 flex-none" aria-hidden />

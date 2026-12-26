@@ -4,7 +4,9 @@ test.describe('browsing the catalogue', () => {
   test('home lists categories and popular services from the API', async ({ page }) => {
     await page.goto('/');
     await expect(page.getByTestId('category-tile')).toHaveCount(10);
-    expect(await page.getByTestId('service-tile').count()).toBeGreaterThan(5);
+    const popular = page.getByTestId('most-booked');
+    await popular.scrollIntoViewIfNeeded();
+    await expect(popular.getByTestId('service-tile').nth(5)).toBeAttached();
     await page.getByTestId('category-tile').filter({ hasText: 'Home Cleaning' }).click();
     await expect(page).toHaveURL(/\/c\/cleaning$/);
     await expect(page.getByRole('heading', { level: 1 })).toHaveText('Home Cleaning');

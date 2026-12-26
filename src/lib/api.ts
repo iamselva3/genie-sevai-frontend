@@ -90,7 +90,7 @@ async function request<T>(path: string, init: { method?: string; body?: unknown;
       body: init.body !== undefined ? JSON.stringify(init.body) : undefined,
     });
   } catch {
-    throw new ApiError(0, 'Can’t reach Genie Sevai right now. Check your connection and try again.', 'NETWORK');
+    throw new ApiError(0, 'Can’t reach GenieOne right now. Check your connection and try again.', 'NETWORK');
   }
   const data = res.status === 204 ? null : await res.json().catch(() => null);
   if (!res.ok) {

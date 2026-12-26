@@ -10,7 +10,7 @@ export default function NotFound() {
         Wrong <span className="mark">door.</span>
       </h1>
       <p className="mt-6 max-w-md text-[17px] text-mute">This page doesn’t exist, but the rest of your to-do list does.</p>
-      <Link to="/" className="mt-8 inline-flex h-12 items-center rounded-xl bg-brand px-6 text-[15px] font-semibold text-white">
+      <Link to="/" className="mt-8 inline-flex h-12 items-center rounded-xl bg-brand px-6 text-[15px] font-semibold text-paper">
         Back to home
       </Link>
     </div>

@@ -8,38 +8,31 @@
   unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
 
-/*
- * Aesthetic Yellow & Warm Ivory palette. Solid colours only (no gradients).
- * Green is kept for availability and prices; warm espresso-amber ink ensures crisp readability.
- */
 @theme {
-  --color-brand: #d99b00;
-  --color-brand-dark: #b88000;
-  --color-brand-deep: #78350f;
-  --color-brand-navy: #291d00;
-  --color-brand-light: #fde68a;
-  --color-brand-soft: #fff4c2;
-  --color-brand-mist: #fffbeb;
-
-  --color-ink: #291d00;
-  --color-ink-2: #423108;
-  --color-ink-3: #614b16;
-  --color-paper: #fffdf5;
-  --color-white: #ffffff;
-  --color-tile: #fff8dc;
-  --color-line: #f0e4bd;
-  --color-line-2: #e3ce8f;
-  --color-mute: #7c6735;
-  --color-mute-2: #b39b62;
-  --color-ok: #127a3c;
-  --color-ok-soft: #e9f8ef;
-  --color-bad: #b42318;
-
-  /* Signal Yellow brand tokens */
-  --color-sun: #ffd400;
-  --color-sun-soft: #fff6c2;
-  --color-sun-deep: #f0c200;
-  --color-sun-dark: #78350f;
+  --color-brand: #D6B46A;
+  --color-brand-dark: #e7c988;
+  --color-brand-deep: #e7ca91;
+  --color-brand-navy: #071B3A;
+  --color-brand-light: #f3dfac;
+  --color-brand-soft: #293b54;
+  --color-brand-mist: #152945;
+  --color-surface: #182B49;
+  --color-ink: #ffffff;
+  --color-ink-2: #e3eaf3;
+  --color-ink-3: #c9d3e2;
+  --color-paper: #071B3A;
+  --color-tile: #182B49;
+  --color-line: #314560;
+  --color-line-2: #536880;
+  --color-mute: #b7c5d8;
+  --color-mute-2: #a5b5cc;
+  --color-ok: #a3deb9;
+  --color-ok-soft: #183b38;
+  --color-bad: #ffb6ac;
+  --color-sun: #D6B46A;
+  --color-sun-soft: #263a56;
+  --color-sun-deep: #e5c784;
+  --color-sun-dark: #071B3A;
 
   --font-display: 'Geist', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
   --font-sans: 'Geist', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
@@ -76,7 +69,7 @@
 }
 
 /* Height of the sticky app header; sticky elements sit right under it. */
-:root { --header-h: 120px; }
+:root { color-scheme: dark; --header-h: 120px; }
 @media (min-width: 768px) { :root { --header-h: 88px; } }
 
 @layer base {
@@ -86,14 +79,14 @@
     scroll-padding-top: calc(var(--header-h) + 16px);
   }
   body {
-    background: var(--color-white);
+    background: var(--color-paper);
     color: var(--color-ink);
     font-family: var(--font-sans);
     -webkit-font-smoothing: antialiased;
     text-rendering: optimizeLegibility;
     overflow-x: hidden;
   }
-  ::selection { background: var(--color-sun); color: var(--color-ink); }
+  ::selection { background: var(--color-sun); color: var(--color-paper); }
   :focus-visible {
     outline: 2px solid var(--color-brand);
     outline-offset: 2px;
@@ -107,24 +100,24 @@
   .display { font-family: var(--font-display); font-weight: 700; letter-spacing: -0.03em; line-height: 1.06; }
 
   /* Accent words in headings: a quieter grey next to the black */
-  .mark { color: var(--color-mute); }
+  .mark { color: var(--color-brand); }
 
-  .card { background: var(--color-white); border: 1px solid var(--color-line); border-radius: 20px; box-shadow: var(--shadow-block); }
-  .card-soft { background: var(--color-white); border: 1px solid var(--color-line); border-radius: 18px; }
+  .card { background: var(--color-surface); border: 1px solid var(--color-line); border-radius: 20px; box-shadow: var(--shadow-block); }
+  .card-soft { background: var(--color-surface); border: 1px solid var(--color-line); border-radius: 18px; }
 
   .chip {
     display: inline-flex; align-items: center; gap: 6px;
     height: 36px; padding: 0 14px; border-radius: 999px;
-    border: 1px solid var(--color-line-2); background: var(--color-white);
+    border: 1px solid var(--color-line-2); background: var(--color-surface);
     font-size: 13px; font-weight: 500; white-space: nowrap; color: var(--color-ink-2);
     transition: background 0.2s, border-color 0.2s, color 0.2s;
   }
   .chip:hover { border-color: var(--color-brand); color: var(--color-ink); }
-  .chip[aria-pressed='true'], .chip.is-active { background: var(--color-sun); border-color: var(--color-sun-deep); color: var(--color-ink); }
+  .chip[aria-pressed='true'], .chip.is-active { background: var(--color-sun); border-color: var(--color-sun-deep); color: var(--color-paper); }
 
   .field {
     width: 100%; height: 48px; padding: 0 14px; border-radius: 12px;
-    border: 1px solid var(--color-line-2); background: var(--color-white);
+    border: 1px solid var(--color-line-2); background: var(--color-surface);
     font-size: 15px; transition: border-color 0.2s, box-shadow 0.2s;
   }
   .field:focus { outline: none; border-color: var(--color-brand); box-shadow: 0 0 0 4px var(--color-sun-soft); }
@@ -139,7 +132,7 @@
     background: var(--color-brand-soft); color: var(--color-ink); border-radius: 14px;
   }
 
-  .skeleton { background: #fdf3cc; border-radius: 12px; animation: var(--animate-pulse-soft); }
+  .skeleton { background: var(--color-tile); border-radius: 12px; animation: var(--animate-pulse-soft); }
 
   .no-scrollbar { scrollbar-width: none; }
   .no-scrollbar::-webkit-scrollbar { display: none; }

@@ -96,7 +96,7 @@ export function SlotPicker({
               }}
               className={clsx(
                 'flex w-[68px] flex-none flex-col items-center rounded-2xl border py-2.5 transition-all disabled:opacity-35',
-                active ? 'border-line-2 bg-brand text-white' : 'border-line-2 bg-white hover:border-line-2',
+                active ? 'border-line-2 bg-brand text-paper' : 'border-line-2 bg-surface hover:border-line-2',
               )}
             >
               <span className="text-[11px] font-semibold uppercase">{i === 0 ? 'Today' : i === 1 ? 'Tmrw' : d.weekday}</span>
@@ -129,7 +129,7 @@ export function SlotPicker({
                         onClick={() => onChange({ date: day.date, time: s.time })}
                         className={clsx(
                           'h-11 rounded-xl border text-[14px] font-semibold transition-all disabled:border-line disabled:bg-paper disabled:text-mute-2 disabled:line-through',
-                          active ? 'border-line-2 bg-brand-soft shadow-block' : 'border-line-2 bg-white hover:border-line-2',
+                          active ? 'border-line-2 bg-brand-soft shadow-block' : 'border-line-2 bg-surface hover:border-line-2',
                         )}
                       >
                         {time12(s.time)}
@@ -187,11 +187,11 @@ function Row({ label, value, strong }: { label: string; value: string; strong?: 
 }
 
 const CHIP: Record<BookingStatus, string> = {
-  pending: 'bg-white border-line-2',
+  pending: 'bg-surface border-line-2',
   assigned: 'bg-brand-soft border-line-2',
   on_the_way: 'bg-brand-soft border-line-2',
-  in_progress: 'bg-brand text-white border-line-2',
-  completed: 'bg-white text-ok border-ok',
+  in_progress: 'bg-brand text-paper border-line-2',
+  completed: 'bg-surface text-ok border-ok',
   cancelled: 'bg-paper text-mute border-line-2',
 };
 
@@ -226,7 +226,7 @@ export function StatusTrack({ booking }: { booking: Booking }) {
           <p className="font-semibold">Booking cancelled</p>
           <p className="text-[13px] text-mute">
             {booking.cancellation?.reason}
-            {booking.cancellation?.by === 'admin' ? ' · by Genie Sevai support' : ''}
+            {booking.cancellation?.by === 'admin' ? ' · by GenieOne support' : ''}
           </p>
         </div>
       </div>
@@ -244,7 +244,7 @@ export function StatusTrack({ booking }: { booking: Booking }) {
             <span
               className={clsx(
                 'track-dot grid size-9 flex-none place-items-center rounded-full border text-[13px] font-bold',
-                done ? 'border-line-2 bg-brand text-white' : now ? 'is-now border-line-2 bg-brand-soft' : 'border-line-2 bg-white text-mute',
+                done ? 'border-line-2 bg-brand text-paper' : now ? 'is-now border-line-2 bg-brand-soft' : 'border-line-2 bg-surface text-mute',
               )}
             >
               {done ? <Check className="size-4" strokeWidth={3} aria-hidden /> : i + 1}

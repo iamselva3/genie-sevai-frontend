@@ -11,48 +11,14 @@ import { api } from '../lib/api';
 import { initials, rupees, time12 } from '../lib/format';
 import { Overlays } from './overlays';
 
-/**
- * Genie Sevai mark: the Genie lamp, its smoke rising to draw a house roof, with sparkles.
- * Signal Yellow edition. `ring` adds a yellow outline for dark backgrounds.
- */
-export function LogoMark({ className, ring }: { className?: string; ring?: boolean }) {
-  return (
-    <svg viewBox="0 0 64 64" className={className} aria-hidden>
-      <circle cx="32" cy="32" r="31" fill="#1C1608" />
-      <path d="M52.6 33.4C58 28.4 56.6 23.4 50.6 20.4L40.5 12 30.4 20.4" fill="none" stroke="#FAFAF7" strokeWidth="2.8" strokeLinecap="round" strokeLinejoin="round" />
-      <path d="M47.6 26.6C45 25.4 45.6 22.4 48.2 22.6" fill="none" stroke="#FAFAF7" strokeWidth="2" strokeLinecap="round" />
-      <path d="M17 11.5 18.4 15.6 22.5 17 18.4 18.4 17 22.5 15.6 18.4 11.5 17 15.6 15.6Z" fill="#FFD400" />
-      <path d="M50 43 50.9 45.6 53.5 46.5 50.9 47.4 50 50 49.1 47.4 46.5 46.5 49.1 45.6Z" fill="#FFD400" />
-      <path d="M13.2 38.2C8 36.8 7 44 13.4 43.4" fill="none" stroke="#FFD400" strokeWidth="2.6" strokeLinecap="round" />
-      <path d="M22.5 47.6h11l2.6 3.9H19.9Z" fill="#E5BE00" stroke="#1C1608" strokeWidth="1.1" strokeLinejoin="round" />
-      <path
-        d="M12.4 39C12.4 45.4 19.3 48 28 48S41 45.6 44.2 42.2L53.4 35.6C54.6 34.7 53.8 33 52.4 33.5L43.6 36.7C40 35.6 35 35.1 28 35.1S12.4 36 12.4 39Z"
-        fill="#FFD400"
-        stroke="#1C1608"
-        strokeWidth="1.1"
-        strokeLinejoin="round"
-      />
-      <path d="M19.2 35.4C19.6 30.6 23.6 28.5 28 28.5S36.4 30.6 36.8 35.4Z" fill="#E5BE00" stroke="#1C1608" strokeWidth="1.1" strokeLinejoin="round" />
-      <circle cx="28" cy="26.4" r="2.2" fill="#FFD400" stroke="#1C1608" strokeWidth="1" />
-      {ring && <circle cx="32" cy="32" r="31" fill="none" stroke="#FFD400" strokeWidth="1.4" />}
-    </svg>
-  );
+export function LogoMark({ className }: { className?: string }) {
+  return <img src="/favicon.svg" alt="" className={className} />;
 }
 
-/** "Genie" with the Genie smile underneath, then "Sevai" on a yellow tag. */
-export function Wordmark({ className, dark }: { className?: string; dark?: boolean }) {
+export function Wordmark({ className }: { className?: string }) {
   return (
-    <span role="img" aria-label="Genie Sevai" className={clsx('inline-flex items-center gap-2.5', className)}>
-      <LogoMark className="size-10" ring={dark} />
-      <span aria-hidden className={clsx('inline-flex items-baseline gap-1.5 pb-[0.3em] text-[23px] font-bold leading-none tracking-[-0.03em]', dark ? 'text-white' : 'text-ink')}>
-        <span className="relative">
-          Genie
-          <svg viewBox="0 0 100 22" className="absolute -bottom-[0.3em] right-[-4%] w-[58%]">
-            <path d="M6 5Q50 27 94 5" fill="none" stroke="#FFD400" strokeWidth="10" strokeLinecap="round" />
-          </svg>
-        </span>
-        <span className="rounded-md bg-sun px-1.5 pb-0.5 text-[0.8em] text-ink">Sevai</span>
-      </span>
+    <span className={clsx('inline-flex items-center gap-2 text-[24px] font-medium tracking-tight text-white', className)}>
+      <LogoMark className="w-12" /> GenieOne
     </span>
   );
 }
@@ -96,9 +62,9 @@ function Header() {
     (home ? `${home.label} · ${[home.line1, home.line2].filter(Boolean).join(', ')}` : city ? `${city.name}, ${city.state}` : 'Choose your city');
 
   return (
-    <header className="sticky top-0 z-30 h-[var(--header-h)] border-b border-line bg-white">
+    <header className="sticky top-0 z-30 h-[var(--header-h)] border-b border-line bg-paper">
       <div className="mx-auto grid h-full max-w-[1320px] grid-cols-[auto_1fr_auto] grid-rows-[64px_auto] items-center gap-x-3 px-4 md:grid-cols-[auto_minmax(0,360px)_1fr_auto] md:grid-rows-1 md:gap-x-7 md:px-8">
-        <Link to="/" aria-label="Genie Sevai home" className="col-start-1 row-start-1 flex items-center">
+        <Link to="/" aria-label="GenieOne home" className="col-start-1 row-start-1 flex items-center">
           <LogoMark className="size-10 md:hidden" />
           <span className="hidden md:inline-flex">
             <Wordmark />
@@ -132,7 +98,7 @@ function Header() {
           type="button"
           onClick={openSearch}
           aria-label="Search services"
-          className="col-span-3 col-start-1 row-start-2 flex h-11 items-center gap-3 self-start rounded-xl border border-line-2 bg-white px-4 text-left text-[14.5px] text-mute transition-colors hover:border-brand md:col-span-1 md:col-start-3 md:row-start-1 md:h-12 md:self-center md:text-[15px]"
+          className="col-span-3 col-start-1 row-start-2 flex h-11 items-center gap-3 self-start rounded-xl border border-line-2 bg-surface px-4 text-left text-[14.5px] text-mute transition-colors hover:border-brand md:col-span-1 md:col-start-3 md:row-start-1 md:h-12 md:self-center md:text-[15px]"
         >
           <Search className="size-[18px] flex-none text-ink-3" aria-hidden />
           <span className="flex-1 truncate">Search “AC service”, “deep cleaning”…</span>
@@ -140,16 +106,16 @@ function Header() {
         </button>
 
         <div className="col-start-3 row-start-1 flex items-center gap-2 md:col-start-4">
-          <Link to="/cart" aria-label={`Cart, ${count} items`} className="relative grid size-11 place-items-center rounded-full border border-line-2 bg-white transition-colors hover:border-brand">
+          <Link to="/cart" aria-label={`Cart, ${count} items`} className="relative grid size-11 place-items-center rounded-full border border-line-2 bg-surface transition-colors hover:border-brand">
             <ShoppingBag className="size-5" aria-hidden />
-            {count > 0 && <span className="absolute -right-1 -top-1 grid size-5 place-items-center rounded-full border-2 border-white bg-brand text-[10px] font-bold text-white">{count}</span>}
+            {count > 0 && <span className="absolute -right-1 -top-1 grid size-5 place-items-center rounded-full border-2 border-white bg-brand text-[10px] font-bold text-paper">{count}</span>}
           </Link>
           {customer ? (
-            <Link to="/account" aria-label="Your account" className="grid size-11 place-items-center rounded-full bg-brand text-[13px] font-semibold text-white">
+            <Link to="/account" aria-label="Your account" className="grid size-11 place-items-center rounded-full bg-brand text-[13px] font-semibold text-paper">
               {initials(customer.name || 'You')}
             </Link>
           ) : (
-            <button type="button" onClick={() => !token && openAuth()} aria-label="Sign in" className="grid size-11 place-items-center rounded-full border border-line-2 bg-white transition-colors hover:border-brand">
+            <button type="button" onClick={() => !token && openAuth()} aria-label="Sign in" className="grid size-11 place-items-center rounded-full border border-line-2 bg-surface transition-colors hover:border-brand">
               <User className="size-5" aria-hidden />
             </button>
           )}
@@ -162,8 +128,8 @@ function Header() {
 /** Floating pill navigation, on phones and desktop alike. */
 function BottomNav() {
   return (
-    <nav aria-label="Primary" className="safe-bottom fixed bottom-3 left-1/2 z-40 w-[calc(100%-24px)] max-w-[540px] -translate-x-1/2">
-      <div className="flex h-[66px] items-stretch justify-around rounded-[20px] border border-line bg-white px-1.5 shadow-[0_10px_30px_-10px_rgb(15_23_42/0.3)]">
+    <nav aria-label="Primary" className="safe-bottom fixed bottom-0 left-1/2 z-40 w-full md:bottom-3 max-w-[540px] -translate-x-1/2">
+      <div className="flex h-[66px] items-stretch justify-around border-t border-line bg-paper md:rounded-[20px] md:border px-1.5 shadow-[0_10px_30px_-10px_rgb(15_23_42/0.3)]">
         {NAV.map(({ to, label, icon: Icon, end }) => (
           <NavLink key={to} to={to} end={end} className="group flex flex-1 flex-col items-center justify-center gap-1 text-[11px] font-medium text-mute aria-[current=page]:font-semibold aria-[current=page]:text-brand md:text-[12px]">
             {({ isActive }) => (
@@ -189,7 +155,7 @@ function CartPill() {
     <Link
       to="/cart"
       data-testid="cart-pill"
-      className="fixed inset-x-3 bottom-[90px] z-40 flex animate-rise items-center gap-3 rounded-2xl bg-brand px-4 py-3 text-white shadow-block-lg md:inset-x-auto md:bottom-[96px] md:right-6 md:w-[340px]"
+      className="fixed inset-x-3 bottom-[90px] z-40 flex animate-rise items-center gap-3 rounded-2xl bg-brand px-4 py-3 text-paper shadow-block-lg md:inset-x-auto md:bottom-[96px] md:right-6 md:w-[340px]"
     >
       <span className="grid size-10 place-items-center rounded-xl bg-white/15">
         <ShoppingBag className="size-5" aria-hidden />
@@ -198,7 +164,7 @@ function CartPill() {
         <span className="block text-[15px] font-semibold">
           {count} item{count > 1 ? 's' : ''} · {rupees(subtotal)}
         </span>
-        <span className="block truncate text-[12px] text-white/80">{cart.category?.name}</span>
+        <span className="block truncate text-[12px] text-paper/80">{cart.category?.name}</span>
       </span>
       <span className="inline-flex items-center gap-1 text-[14px] font-semibold">
         View cart <ArrowRight className="size-4" aria-hidden />
@@ -216,7 +182,7 @@ export function SignOff() {
     { title: 'Legal', links: [['Terms of service', '/terms'], ['Privacy policy', '/privacy']] },
   ];
   return (
-    <footer aria-label="More from Genie Sevai" className="lazy-section mt-20 border-t border-line bg-paper [contain-intrinsic-size:auto_360px]">
+    <footer aria-label="More from GenieOne" className="lazy-section mt-20 border-t border-line bg-paper [contain-intrinsic-size:auto_360px]">
       <div className="mx-auto grid max-w-[1320px] gap-10 px-4 py-12 md:grid-cols-[1.4fr_1fr_1fr_1fr] md:px-8 md:py-16">
         <div>
           <Wordmark />
@@ -238,7 +204,7 @@ export function SignOff() {
         ))}
       </div>
       <div className="border-t border-line">
-        <p className="mx-auto max-w-[1320px] px-4 py-5 text-[13px] text-mute md:px-8">© {year} Genie Sevai · Made in Tamil Nadu</p>
+        <p className="mx-auto max-w-[1320px] px-4 py-5 text-[13px] text-mute md:px-8">© {year} GenieOne · Made in Tamil Nadu</p>
       </div>
     </footer>
   );
@@ -253,7 +219,7 @@ export function AppShell({ children }: { children: ReactNode }) {
   }, [pathname]);
   return (
     <div className="min-h-dvh">
-      <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:left-3 focus:top-3 focus:z-[90] focus:rounded-full focus:bg-brand focus:px-4 focus:py-2 focus:font-semibold focus:text-white">
+      <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:left-3 focus:top-3 focus:z-[90] focus:rounded-full focus:bg-brand focus:px-4 focus:py-2 focus:font-semibold focus:text-paper">
         Skip to content
       </a>
       <Header />

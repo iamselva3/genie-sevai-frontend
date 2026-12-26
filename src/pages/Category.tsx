@@ -1,3 +1,4 @@
+import { CatalogPhoto } from '../components/CatalogPhoto';
 import { useQuery } from '@tanstack/react-query';
 import clsx from 'clsx';
 import { ArrowLeft, ArrowRight, BadgeCheck, ShoppingBag, Star, Users } from 'lucide-react';
@@ -89,7 +90,7 @@ export default function CategoryPage() {
           <div className="flex items-start gap-5">
             <span className="relative block size-[72px] flex-none overflow-hidden rounded-2xl bg-tile md:size-24">
               {categoryPhotoUrl(data.category.slug, data.category.imageUrl) ? (
-                <img src={categoryPhotoUrl(data.category.slug, data.category.imageUrl)} alt={data.category.name} className="size-full object-cover" />
+                <CatalogPhoto icon={data.category.icon} src={categoryPhotoUrl(data.category.slug, data.category.imageUrl)} alt={data.category.name} className="size-full object-cover" />
               ) : (
                 <span className="grid size-full place-items-center">
                   <CategoryArt icon={data.category.icon} className="w-[84%]" />
@@ -143,7 +144,7 @@ export default function CategoryPage() {
               <a
                 key={g}
                 href={`#${groupId(g)}`}
-                className={clsx('flex items-center gap-3 rounded-xl px-3 py-2 text-[14px] font-semibold transition-colors', activeGroup === g ? 'bg-brand text-white' : 'hover:bg-white')}
+                className={clsx('flex items-center gap-3 rounded-xl px-3 py-2 text-[14px] font-semibold transition-colors', activeGroup === g ? 'bg-brand text-paper' : 'hover:bg-surface')}
               >
                 <span className={clsx('font-mono text-[11px]', activeGroup !== g && 'opacity-60')}>{String(i + 1).padStart(2, '0')}</span>
                 {g}
@@ -188,7 +189,7 @@ export default function CategoryPage() {
             ) : !inThisCategory ? (
               <div className="mt-4 text-[14px] text-mute">
                 You have {count} item{count > 1 ? 's' : ''} from <strong className="text-ink">{cart.category?.name}</strong>.
-                <Link to="/cart" className="mt-4 flex h-11 items-center justify-center rounded-xl bg-brand font-semibold text-white">
+                <Link to="/cart" className="mt-4 flex h-11 items-center justify-center rounded-xl bg-brand font-semibold text-paper">
                   Go to cart
                 </Link>
               </div>
@@ -207,7 +208,7 @@ export default function CategoryPage() {
                     </li>
                   ))}
                 </ul>
-                <Link to="/cart" className="mt-5 flex h-12 items-center justify-between rounded-xl bg-brand pl-5 pr-2 font-semibold text-white">
+                <Link to="/cart" className="mt-5 flex h-12 items-center justify-between rounded-xl bg-brand pl-5 pr-2 font-semibold text-paper">
                   <span>{rupees(subtotal)}</span>
                   <span className="inline-flex h-9 items-center gap-1 rounded-full bg-brand-soft px-4 text-[14px] text-ink">
                     Continue <ArrowRight className="size-4" aria-hidden />

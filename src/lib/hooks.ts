@@ -86,6 +86,6 @@ export function useScrollLock(active: boolean) {
 
 export function useDocumentTitle(title: string) {
   useEffect(() => {
-    document.title = title ? `${title} · Genie Sevai` : 'Genie Sevai · Home services, handled';
+    document.title = title ? `${title} · GenieOne` : 'GenieOne · Home services, handled';
   }, [title]);
 }

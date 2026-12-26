@@ -33,7 +33,7 @@ export default function Account() {
     }
   }, [customer]);
 
-  if (ready && !token) return <SignInPrompt title="Your Genie Sevai account" text="Sign in with your Google account to manage your profile and addresses." />;
+  if (ready && !token) return <SignInPrompt title="Your GenieOne account" text="Sign in with your Google account to manage your profile and addresses." />;
   if (!customer) {
     return (
       <div className="mx-auto max-w-[1240px] space-y-4 px-4 pt-8 md:px-8">

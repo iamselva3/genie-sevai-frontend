@@ -20,11 +20,11 @@ type Variant = 'ink' | 'sun' | 'outline' | 'ghost' | 'danger';
 type Size = 'sm' | 'md' | 'lg';
 
 const VARIANTS: Record<Variant, string> = {
-  ink: 'bg-sun text-ink shadow-[0_1px_2px_rgb(41_29_0/0.12)] hover:bg-sun-deep',
-  sun: 'bg-white text-ink border border-line-2 hover:bg-sun-soft hover:border-brand',
-  outline: 'bg-white text-ink border border-line-2 hover:border-brand',
+  ink: 'bg-sun text-paper shadow-[0_1px_2px_rgb(41_29_0/0.12)] hover:bg-sun-deep',
+  sun: 'bg-surface text-ink border border-line-2 hover:bg-sun-soft hover:border-brand',
+  outline: 'bg-surface text-ink border border-line-2 hover:border-brand',
   ghost: 'bg-transparent text-ink hover:bg-tile',
-  danger: 'bg-bad text-white hover:opacity-90',
+  danger: 'bg-bad text-paper hover:opacity-90',
 };
 const SIZES: Record<Size, string> = {
   sm: 'h-9 px-3.5 text-[13px] gap-1.5 rounded-lg',
@@ -127,7 +127,7 @@ export function Modal({ open, onClose, title, children, footer, variant = 'side'
         aria-labelledby={titleId}
         tabIndex={-1}
         className={clsx(
-          'absolute flex max-h-[92dvh] flex-col bg-white shadow-block-lg outline-none',
+          'absolute flex max-h-[92dvh] flex-col bg-surface shadow-block-lg outline-none',
           variant === 'center'
             ? 'left-1/2 top-1/2 w-[calc(100%-32px)] -translate-x-1/2 -translate-y-1/2 animate-pop rounded-3xl md:max-w-md'
             : 'sheet inset-x-0 bottom-0 rounded-t-3xl',
@@ -146,7 +146,7 @@ export function Modal({ open, onClose, title, children, footer, variant = 'side'
           </IconButton>
         </div>
         <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-5 pb-5 md:px-7">{children}</div>
-        {footer && <div className="safe-bottom flex-none border-t border-line bg-white px-5 py-4 md:px-7">{footer}</div>}
+        {footer && <div className="safe-bottom flex-none border-t border-line bg-surface px-5 py-4 md:px-7">{footer}</div>}
       </div>
     </div>,
     document.body,
@@ -213,7 +213,7 @@ export function TextArea({ label, error, id, className, ...rest }: TextareaHTMLA
 export function FormError({ children }: { children?: ReactNode }) {
   if (!children) return null;
   return (
-    <p role="alert" className="rounded-xl border border-[#fecdca] bg-[#fef3f2] px-4 py-3 text-sm font-medium text-bad">
+    <p role="alert" className="rounded-xl border border-[#865058] bg-[#432934] px-4 py-3 text-sm font-medium text-bad">
       {children}
     </p>
   );
@@ -269,7 +269,7 @@ export function StarInput({ value, onChange }: { value: number; onChange: (n: nu
           onClick={() => onChange(n)}
           className={clsx(
             'grid size-12 place-items-center rounded-xl border transition-colors duration-200',
-            n <= value ? 'border-brand bg-brand text-white' : 'border-line-2 bg-white text-mute-2 hover:border-brand',
+            n <= value ? 'border-brand bg-brand text-paper' : 'border-line-2 bg-surface text-mute-2 hover:border-brand',
           )}
         >
           <Star className={clsx('size-5', n <= value && 'fill-white')} />
@@ -300,8 +300,8 @@ export function Pill({ children, tone = 'line', className }: { children: ReactNo
   const tones = {
     line: 'bg-tile text-ink-3 border-line',
     sun: 'bg-brand-soft text-brand-dark border-transparent',
-    ink: 'bg-ink text-white border-ink',
-    bad: 'bg-[#fef3f2] text-bad border-[#fecdca]',
+    ink: 'bg-paper text-white border-ink',
+    bad: 'bg-[#432934] text-bad border-[#865058]',
     ok: 'bg-ok-soft text-ok border-transparent',
   };
   return <span className={clsx('inline-flex items-center gap-1 rounded-full border px-2.5 py-0.5 text-[12px] font-medium', tones[tone], className)}>{children}</span>;

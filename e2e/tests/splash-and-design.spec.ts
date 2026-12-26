@@ -7,14 +7,10 @@ test.describe('splash screen', () => {
     await page.goto('/');
     const splash = page.locator('#splash');
     await expect(splash).toBeVisible();
-    // Genie Sevai brand: lamp emblem (spins in on a 3D axis, smoke draws the roof) + wordmark
-    await expect(splash.locator('.sp-word')).toContainText('Genie');
-    await expect(splash.locator('.sp-word .sp-s')).toHaveText('Sevai');
-    await expect(splash.locator('.sp-emblem svg')).toBeVisible();
-    await expect(splash.locator('.sp-emblem .sp-lamp')).toHaveCount(1);
-    await expect(splash.locator('.sp-emblem .sp-smoke')).toHaveCount(2);
-    const anim = await splash.locator('.sp-emblem').evaluate((el) => getComputedStyle(el).animationName);
-    expect(anim).toBe('sp-flip');
+    await expect(splash.locator('.sp-word')).toHaveText('GenieOne');
+    await expect(splash.locator('.sp-emblem')).toBeVisible();
+    await expect(splash.locator('.sp-house')).toBeVisible();
+    await expect(splash).toHaveCSS('background-color', 'rgb(7, 27, 58)');
     // The splash animates out and is removed from the page.
     await expect(splash).toHaveCount(0, { timeout: 6000 });
     await expect(page.getByRole('heading', { level: 1 })).toContainText('Home services');

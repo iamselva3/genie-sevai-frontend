@@ -178,7 +178,7 @@ export function MobileBar({ total, children, top }: { total?: number; children: 
       <div className="h-24 lg:hidden" aria-hidden />
       <div className="fixed inset-x-3 bottom-[92px] z-30 lg:hidden" data-testid="mobile-bar">
         {top}
-        <div className="flex items-center gap-3 rounded-[22px] border border-line-2 bg-white p-2.5 pl-4 shadow-block-md">
+        <div className="flex items-center gap-3 rounded-[22px] border border-line-2 bg-surface p-2.5 pl-4 shadow-block-md">
           <div className="flex-none">
             <p className="text-[11px] font-semibold uppercase tracking-wider text-mute">Total</p>
             <p className="text-[18px] font-bold leading-tight">{total != null ? rupees(total) : '…'}</p>

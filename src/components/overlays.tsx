@@ -1,3 +1,4 @@
+import { CatalogPhoto } from './CatalogPhoto';
 import { useQuery } from '@tanstack/react-query';
 import clsx from 'clsx';
 import { ArrowRight, Check, CornerDownLeft, LocateFixed, MapPin, Search, X } from 'lucide-react';
@@ -95,7 +96,7 @@ function AuthSheet() {
     }
   };
 
-  const titles = { google: 'Sign in to Genie Sevai', details: 'One last step' };
+  const titles = { google: 'Sign in to GenieOne', details: 'One last step' };
 
   return (
     <Modal open={!!auth} onClose={closeAuth} title={titles[step]} variant="center">
@@ -244,7 +245,7 @@ function CityPicker() {
               }}
               className={clsx(
                 'flex items-start justify-between rounded-2xl border p-4 text-left transition-all',
-                active ? 'border-brand bg-brand-soft shadow-block' : 'border-line-2 bg-white hover:border-brand',
+                active ? 'border-brand bg-brand-soft shadow-block' : 'border-line-2 bg-surface hover:border-brand',
               )}
             >
               <span>
@@ -339,10 +340,10 @@ function SearchOverlay() {
                 {(categories.data?.categories ?? []).map((c) => {
                   const photo = categoryPhotoUrl(c.slug, c.imageUrl);
                   return (
-                    <button key={c.slug} type="button" onClick={() => go(`/c/${c.slug}`)} className="flex items-center gap-3 rounded-2xl p-2 text-left hover:bg-white">
+                    <button key={c.slug} type="button" onClick={() => go(`/c/${c.slug}`)} className="flex items-center gap-3 rounded-2xl p-2 text-left hover:bg-surface">
                       <span className="relative block size-10 flex-none overflow-hidden rounded-xl bg-tile">
                         {photo ? (
-                          <img src={photo} alt={c.name} className="size-full object-cover" />
+                          <CatalogPhoto icon={c.icon} src={photo} alt={c.name} className="size-full object-cover" />
                         ) : (
                           (() => {
                             const Icon = categoryIcon(c.icon);
@@ -376,8 +377,8 @@ function SearchOverlay() {
             <ul className="space-y-1" data-testid="search-results">
               {results.data?.categories.map((c) => (
                 <li key={c.slug}>
-                  <button type="button" onClick={() => go(`/c/${c.slug}`)} className="flex w-full items-center gap-3 rounded-2xl p-3 text-left hover:bg-white">
-                    <span className="rounded-xl bg-brand px-2.5 py-0.5 text-[11px] font-bold text-white">Category</span>
+                  <button type="button" onClick={() => go(`/c/${c.slug}`)} className="flex w-full items-center gap-3 rounded-2xl p-3 text-left hover:bg-surface">
+                    <span className="rounded-xl bg-brand px-2.5 py-0.5 text-[11px] font-bold text-paper">Category</span>
                     <span className="flex-1 font-semibold">{c.name}</span>
                     <ArrowRight className="size-4" aria-hidden />
                   </button>
@@ -387,10 +388,10 @@ function SearchOverlay() {
                 const photo = servicePhotoUrl({ slug: s.slug, group: s.group, categorySlug: s.category?.slug, imageUrl: s.imageUrl });
                 return (
                 <li key={s.id}>
-                  <button type="button" onClick={() => go(`/c/${s.category?.slug}?s=${s.slug}`)} className="flex w-full items-center gap-3 rounded-2xl p-3 text-left hover:bg-white">
+                  <button type="button" onClick={() => go(`/c/${s.category?.slug}?s=${s.slug}`)} className="flex w-full items-center gap-3 rounded-2xl p-3 text-left hover:bg-surface">
                     <span className="relative block size-12 flex-none overflow-hidden rounded-xl bg-tile">
                       {photo ? (
-                        <img src={photo} alt={s.name} className="size-full object-cover" />
+                        <CatalogPhoto icon={s.category?.icon} src={photo} alt={s.name} className="size-full object-cover" />
                       ) : (
                         <span className="grid size-full place-items-center">
                           <CategoryArt icon={s.category?.icon} className="w-[86%]" />
@@ -452,7 +453,7 @@ function Toasts() {
           onClick={() => dismissToast(t.id)}
           className={clsx(
             'pointer-events-auto animate-rise rounded-full border px-5 py-2.5 text-[14px] font-semibold shadow-lift',
-            t.tone === 'bad' ? 'border-bad bg-white text-bad' : t.tone === 'ok' ? 'border-line-2 bg-brand-soft text-ink' : 'border-line-2 bg-brand text-white',
+            t.tone === 'bad' ? 'border-bad bg-surface text-bad' : t.tone === 'ok' ? 'border-line-2 bg-brand-soft text-ink' : 'border-line-2 bg-brand text-paper',
           )}
         >
           {t.message}

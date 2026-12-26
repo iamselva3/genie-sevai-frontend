@@ -1,9 +1,11 @@
+import { CatalogPhoto } from './CatalogPhoto';
 import clsx from 'clsx';
 import { Check, Clock, Info, Plus, ShieldCheck, X } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { useCart } from '../context/cart';
-import { categoryPhotoUrl, servicePhotoUrl } from '../lib/api';
+import { servicePhotoUrl } from '../lib/api';
 import { compact, duration, rupees } from '../lib/format';
+import { categoryIcon } from '../lib/icons';
 import { useTilt } from '../lib/hooks';
 import type { Category, Service } from '../lib/types';
 import { CategoryArt } from './art';
@@ -14,24 +16,19 @@ export function CategoryTile({ category }: { category: Category }) {
   const ref = useTilt<HTMLSpanElement>(10);
   const unavailable = category.bookableCount === 0;
   const badge = unavailable ? 'Back soon' : category.startingPrice != null ? `from ${rupees(category.startingPrice)}` : null;
-  const photo = categoryPhotoUrl(category.slug, category.imageUrl);
+  const Icon = categoryIcon(category.icon);
   return (
     <Link to={`/c/${category.slug}`} data-testid="category-tile" data-slug={category.slug} className="group flex flex-col items-center gap-2 text-center">
       <span ref={ref} className="tilt relative block aspect-[4/3] w-full rounded-2xl bg-tile transition-colors duration-300 group-hover:bg-brand-soft">
-        {photo ? (
-          <span className="absolute inset-0 overflow-hidden rounded-2xl">
-            <img src={photo} alt={category.name} loading="lazy" decoding="async" className="size-full object-cover transition-transform duration-300 group-hover:scale-105" />
-          </span>
-        ) : (
-          <span className="grid size-full place-items-center">
-            <CategoryArt icon={category.icon} className="pop-z w-[78%]" />
-          </span>
-        )}
+        <span className="grid size-full place-items-center rounded-2xl border border-line group-hover:border-brand">
+          <Icon aria-hidden className="size-10 text-ink sm:size-12" strokeWidth={1.35} />
+          <span aria-hidden className="absolute right-3 top-1 text-sm text-brand">&#10022;</span>
+        </span>
         {badge && (
           <span
             className={clsx(
-              'absolute -bottom-2 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-md border bg-white px-1.5 py-px text-[10.5px] font-semibold md:text-[11.5px]',
-              unavailable ? 'border-line-2 text-mute' : 'border-[#c9ecd5] text-ok',
+              'absolute -bottom-2 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-md border bg-surface px-1.5 py-px text-[10.5px] font-semibold md:text-[11.5px]',
+              unavailable ? 'border-line-2 text-mute' : 'border-line text-ok',
             )}
           >
             {badge}
@@ -43,7 +40,7 @@ export function CategoryTile({ category }: { category: Category }) {
   );
 }
 
-const TONES = ['bg-tile', 'bg-brand-soft', 'bg-brand-mist', 'bg-[#efeff2]'];
+const TONES = ['bg-tile', 'bg-brand-soft', 'bg-brand-mist', 'bg-surface'];
 
 /** Stable per-service look (background tone, mirrored art) so rows of one category don't repeat. */
 function artLook(slug: string) {
@@ -62,11 +59,11 @@ export function AddControl({ service, size = 'md' }: { service: Service; size?: 
   const { qty, add, setQty } = useCart();
   const n = qty(service.id);
   if (!service.bookable) {
-    return <span className="inline-flex h-9 items-center rounded-lg border border-dashed border-line-2 bg-white px-3 text-[12px] font-medium text-mute">Unavailable</span>;
+    return <span className="inline-flex h-9 items-center rounded-lg border border-dashed border-line-2 bg-surface px-3 text-[12px] font-medium text-mute">Unavailable</span>;
   }
   if (n > 0) return <Stepper value={n} onChange={(v) => setQty(service.id, v)} label={service.name} size={size} />;
   return (
-    <Button variant="sun" size="sm" onClick={() => add(service)} aria-label={`Add ${service.name}`} className={clsx('bg-white shadow-block', size === 'md' ? 'h-10 min-w-[84px]' : 'min-w-[72px]')}>
+    <Button variant="sun" size="sm" onClick={() => add(service)} aria-label={`Add ${service.name}`} className={clsx('bg-surface shadow-block', size === 'md' ? 'h-10 min-w-[84px]' : 'min-w-[72px]')}>
       <Plus className="size-4" strokeWidth={2.5} aria-hidden /> Add
     </Button>
   );
@@ -117,7 +114,7 @@ export function ServiceRow({ service, onDetails }: { service: Service; onDetails
       <div className="relative flex w-[112px] flex-none flex-col items-center md:w-[132px]">
         <span className={clsx('relative block aspect-square w-full overflow-hidden rounded-2xl', artLook(service.slug).tone)}>
           {servicePhotoUrl({ slug: service.slug, group: service.group, categorySlug: service.category?.slug, imageUrl: service.imageUrl }) ? (
-            <img
+            <CatalogPhoto icon={service.category?.icon}
               src={servicePhotoUrl({ slug: service.slug, group: service.group, categorySlug: service.category?.slug, imageUrl: service.imageUrl })}
               alt={service.name}
               loading="lazy"
@@ -146,18 +143,18 @@ export function ServiceTile({ service }: { service: Service }) {
       <Link to={`/c/${service.category?.slug}?s=${service.slug}`} className="group block">
         <span className={clsx('relative block aspect-[4/3] w-full overflow-hidden rounded-2xl', artLook(service.slug).tone)}>
           {photo ? (
-            <img src={photo} alt={service.name} loading="lazy" decoding="async" className="absolute inset-0 size-full object-cover transition-transform duration-300 group-hover:scale-105" />
+            <CatalogPhoto icon={service.category?.icon} src={photo} alt={service.name} loading="lazy" decoding="async" className="absolute inset-0 size-full object-cover transition-transform duration-300 group-hover:scale-105" />
           ) : (
             <span className="grid size-full place-items-center">
               <ServiceArt service={service} className="pop-z w-[66%]" />
             </span>
           )}
           {service.mrp > service.price && (
-            <span className="absolute left-3 top-3 rounded-md bg-white px-1.5 py-0.5 text-[11px] font-semibold text-ok">
+            <span className="absolute left-3 top-3 rounded-md bg-surface px-1.5 py-0.5 text-[11px] font-semibold text-ok">
               {Math.round(((service.mrp - service.price) / service.mrp) * 100)}% off
             </span>
           )}
-          {service.group && <span className="absolute bottom-3 left-3 rounded-md bg-white/90 px-2 py-0.5 text-[11px] font-medium text-ink-3">{service.group}</span>}
+          {service.group && <span className="absolute bottom-3 left-3 rounded-md bg-surface/90 px-2 py-0.5 text-[11px] font-medium text-ink-3">{service.group}</span>}
         </span>
         <p className="mt-3 line-clamp-2 min-h-[2.5em] text-[15px] font-semibold leading-snug group-hover:text-brand">{service.name}</p>
       </Link>
@@ -182,7 +179,7 @@ export function ServiceSheet({ service, onClose }: { service: Service | null; on
         <div className="space-y-6">
           <div className="relative aspect-[16/9] w-full overflow-hidden rounded-2xl bg-tile">
             {servicePhotoUrl({ slug: service.slug, group: service.group, categorySlug: service.category?.slug, imageUrl: service.imageUrl }) ? (
-              <img src={servicePhotoUrl({ slug: service.slug, group: service.group, categorySlug: service.category?.slug, imageUrl: service.imageUrl })} alt={service.name} className="absolute inset-0 size-full object-cover" />
+              <CatalogPhoto icon={service.category?.icon} src={servicePhotoUrl({ slug: service.slug, group: service.group, categorySlug: service.category?.slug, imageUrl: service.imageUrl })} alt={service.name} className="absolute inset-0 size-full object-cover" />
             ) : (
               <div className="grid size-full place-items-center">
                 <CategoryArt icon={service.category?.icon} className="w-[46%]" />
