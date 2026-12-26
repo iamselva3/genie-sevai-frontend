@@ -1,4 +1,4 @@
-import { keepPreviousData, useQuery } from '@tanstack/react-query';
+import { useQuery } from '@tanstack/react-query';
 import { ArrowLeft, ArrowRight, Clock, ShoppingBag, Tag, Trash2 } from 'lucide-react';
 import { useEffect, useState, type FormEvent, type ReactNode } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
@@ -19,7 +19,6 @@ export function useQuote() {
     queryKey: ['quote', items, cart.couponCode, citySlug],
     queryFn: () => api.quote({ items, couponCode: cart.couponCode || null, city: citySlug }),
     enabled: items.length > 0 && !!citySlug,
-    placeholderData: keepPreviousData,
     retry: false,
   });
 }
@@ -119,7 +118,8 @@ export default function CartPage() {
             </form>
             {q?.couponError && cart.couponCode && (
               <p className="mt-2 text-[13px] font-medium text-bad" role="alert">
-                {q.couponError}
+                {q.couponError}{' '}
+                <button type="button" className="font-semibold underline" onClick={() => setCoupon('')}>Remove coupon</button>
               </p>
             )}
             {applied && (
@@ -146,14 +146,14 @@ export default function CartPage() {
         <aside className="lg:sticky lg:top-[calc(var(--header-h)+16px)] lg:self-start">
           <div className="card p-5 md:p-6">
             {quote.isError ? (
-              <FormError>{(quote.error as Error).message}</FormError>
+              <FormError>{quote.error.message}{' '}<button type="button" className="underline" onClick={() => quote.refetch()}>Retry</button></FormError>
             ) : !q ? (
               <Skeleton className="h-48" />
             ) : (
               <BillCard pricing={{ ...q, couponCode: q.coupon?.code }} savings={q.savings} freeVisitAbove={q.freeVisitAbove} />
             )}
             <div className="mt-6 hidden lg:block">
-              <Button block size="lg" disabled={!q || quote.isError} onClick={goCheckout}>
+              <Button block size="lg" disabled={!q || !!q.couponError || quote.isError} onClick={goCheckout}>
                 Choose address & slot <ArrowRight className="size-4" aria-hidden />
               </Button>
             </div>
@@ -163,7 +163,7 @@ export default function CartPage() {
       </div>
 
       <MobileBar total={q?.total}>
-        <Button block size="lg" disabled={!q || quote.isError} onClick={goCheckout}>
+        <Button block size="lg" disabled={!q || !!q.couponError || quote.isError} onClick={goCheckout}>
           Choose slot <ArrowRight className="size-4" aria-hidden />
         </Button>
       </MobileBar>

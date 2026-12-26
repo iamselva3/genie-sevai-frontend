@@ -48,6 +48,12 @@ export function SlotPicker({
     }
   }, [days, date]);
 
+  useEffect(() => {
+    if (data && value && !days.some((day) => day.date === value.date && day.slots.some((s) => s.time === value.time && s.available))) {
+      onChange(null);
+    }
+  }, [data, days, value, onChange]);
+
   if (isLoading)
     return (
       <div className="space-y-3">
@@ -66,6 +72,9 @@ export function SlotPicker({
     );
   if (data && data.capacity === 0)
     return <p className="rounded-2xl bg-paper p-4 text-[14px]">No professionals are taking this service in your city right now. Please check back soon.</p>;
+
+  if (data && !days.some((day) => day.slots.some((s) => s.available)))
+    return <p className="rounded-2xl bg-paper p-4 text-[14px]">All listed slots are booked. Please check back for more times.</p>;
 
   const day = days.find((d) => d.date === date);
   return (

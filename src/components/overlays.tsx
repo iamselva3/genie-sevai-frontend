@@ -362,6 +362,11 @@ function SearchOverlay() {
             </>
           ) : results.isLoading ? (
             <p className="text-mute">Searching…</p>
+          ) : results.isError ? (
+            <p role="alert">
+              Could not load search results.{' '}
+              <button type="button" className="font-semibold underline" onClick={() => results.refetch()}>Retry search</button>
+            </p>
           ) : services.length === 0 && !results.data?.categories.length ? (
             <div className="py-10 text-center">
               <p className="text-[20px] font-semibold tracking-[-0.02em]">Nothing for “{term}” yet</p>

@@ -66,6 +66,18 @@ test.describe('browsing the catalogue', () => {
     await expect(page.getByRole('dialog', { name: 'Tap repair / replacement' })).toBeVisible();
   });
 
+  test('Explore retries a failed search and opens a matching category', async ({ page }) => {
+    await page.route('**/catalog/search?*', (route) => route.abort());
+    await page.goto('/explore');
+    await page.getByRole('textbox', { name: 'Search services' }).fill('plumbing');
+    const retry = page.getByRole('button', { name: 'Retry search' });
+    await expect(retry).toBeVisible();
+    await page.unroute('**/catalog/search?*');
+    await retry.click();
+    await page.getByRole('group', { name: 'Matching categories' }).getByRole('link', { name: 'Plumbing' }).click();
+    await expect(page).toHaveURL(/\/c\/plumbing$/);
+  });
+
   test('the cart keeps one category at a time', async ({ page }) => {
     await page.goto('/c/cleaning');
     await page.getByRole('button', { name: 'Add Bathroom deep cleaning' }).click();

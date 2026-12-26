@@ -1,6 +1,7 @@
 import { useQuery } from '@tanstack/react-query';
 import { Search } from 'lucide-react';
 import { useState } from 'react';
+import { Link } from 'react-router-dom';
 import { CategoryTile, ServiceTile } from '../components/catalog';
 import { Skeleton } from '../components/ui';
 import { useCity } from '../context/city';
@@ -13,7 +14,7 @@ export default function Explore() {
   const [text, setText] = useState('');
   const term = useDebounced(text.trim(), 250);
   const cats = useQuery({ queryKey: ['categories', citySlug], queryFn: () => api.categories(citySlug), enabled: !!citySlug, staleTime: 60_000 });
-  const results = useQuery({ queryKey: ['search', term, citySlug], queryFn: () => api.search(term, citySlug), enabled: term.length >= 2, staleTime: 60_000 });
+  const results = useQuery({ queryKey: ['search', term, citySlug], queryFn: () => api.search(term, citySlug), enabled: term.length >= 2 && !!citySlug, staleTime: 60_000 });
 
   return (
     <div className="mx-auto max-w-[1240px] px-4 pt-6 md:px-8 md:pt-10">
@@ -43,12 +44,26 @@ export default function Explore() {
               <Skeleton className="h-[214px] w-[260px]" />
               <Skeleton className="h-[214px] w-[260px]" />
             </div>
-          ) : results.data?.services.length ? (
-            <div className="mt-5 grid grid-cols-[repeat(auto-fill,minmax(260px,1fr))] gap-3 [&>article]:w-auto">
-              {results.data.services.map((s) => (
-                <ServiceTile key={s.id} service={s} />
-              ))}
-            </div>
+          ) : results.isError ? (
+            <p className="mt-4" role="alert">
+              Could not load search results.{' '}
+              <button type="button" className="font-semibold underline" onClick={() => results.refetch()}>Retry search</button>
+            </p>
+          ) : results.data && (results.data.categories.length > 0 || results.data.services.length > 0) ? (
+            <>
+              {results.data.categories.length > 0 && (
+                <div className="mt-5 flex flex-wrap gap-2" aria-label="Matching categories" role="group">
+                  {results.data.categories.map((category) => (
+                    <Link key={category.slug} to={`/c/${category.slug}`} className="chip">{category.name}</Link>
+                  ))}
+                </div>
+              )}
+              <div className="mt-5 grid grid-cols-[repeat(auto-fill,minmax(260px,1fr))] gap-3 [&>article]:w-auto">
+                {results.data.services.map((s) => (
+                  <ServiceTile key={s.id} service={s} />
+                ))}
+              </div>
+            </>
           ) : (
             <p className="mt-4 text-mute">No services match that yet. Try “cleaning”, “repair” or “salon”.</p>
           )}
@@ -60,7 +75,12 @@ export default function Explore() {
           All categories
         </h2>
         <div className="mt-5 grid grid-cols-3 gap-x-3 gap-y-6 sm:grid-cols-4 lg:grid-cols-5 lg:gap-x-5">
-          {cats.isLoading || !cats.data
+          {cats.isError ? (
+            <p className="col-span-full" role="alert">
+              Could not load categories.{' '}
+              <button type="button" className="font-semibold underline" onClick={() => cats.refetch()}>Retry categories</button>
+            </p>
+          ) : cats.isLoading || !cats.data
             ? Array.from({ length: 10 }, (_, i) => <Skeleton key={i} className="aspect-[4/3] w-full rounded-2xl" />)
             : cats.data.categories.map((c) => <CategoryTile key={c.slug} category={c} />)}
         </div>

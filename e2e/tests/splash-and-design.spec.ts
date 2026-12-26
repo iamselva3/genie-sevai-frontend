@@ -88,8 +88,9 @@ test.describe('brand rules', () => {
     await expect(page.getByRole('heading', { name: 'Our promises' })).toBeVisible();
     await expect(page.locator('section[aria-labelledby=promise-title] li')).toHaveCount(4);
 
-    // Category tiles carry illustrations; the first banner books its service
-    await expect(grid.locator('[data-slug=cleaning] svg')).toHaveCount(1);
+    // The cleaning tile and the first offer both lead into the catalogue.
+    await expect(grid.locator('[data-slug=cleaning]').locator('img, svg').first()).toBeVisible();
+    await expect(grid.locator('[data-slug=cleaning]')).toHaveAttribute('href', '/c/cleaning');
     await page.getByRole('button', { name: 'Show offer 1' }).click();
     await slides.nth(0).getByRole('link', { name: 'Book now' }).click();
     await expect(page).toHaveURL(/\/c\/cleaning\?s=bathroom-deep-cleaning/);

@@ -33,6 +33,11 @@ function Step({ n, title, done, children }: { n: number; title: string; done?: b
 }
 
 export default function Checkout() {
+  const { citySlug } = useCity();
+  return <CityCheckout key={citySlug} />;
+}
+
+function CityCheckout() {
   useDocumentTitle('Checkout');
   const navigate = useNavigate();
   const qc = useQueryClient();
@@ -53,7 +58,7 @@ export default function Checkout() {
   const otherCity = (customer?.addresses.length ?? 0) - addresses.length;
 
   useEffect(() => {
-    if (!addressId && addresses.length) setAddressId((addresses.find((a) => a.isDefault) ?? addresses[0]).id);
+    if (addresses.length && !addresses.some((address) => address.id === addressId)) setAddressId((addresses.find((a) => a.isDefault) ?? addresses[0]).id);
     if (customer && !addresses.length) setAdding(true);
   }, [addresses, addressId, customer]);
 
@@ -73,11 +78,12 @@ export default function Checkout() {
 
   const q = quote.data?.quote;
   const missingContact = needsContact(customer);
-  const canPlace = !!q && !!addressId && !!slot && !missingContact && !busy;
-  const placeLabel = missingContact ? 'Add your mobile number' : !addressId ? 'Add an address' : !slot ? 'Pick a slot' : 'Place booking';
+  const hasAddress = !adding && addresses.some((address) => address.id === addressId);
+  const canPlace = !!q && !quote.isError && !q.couponError && hasAddress && !!slot && !missingContact && !busy;
+  const placeLabel = missingContact ? 'Add your mobile number' : adding ? 'Save your address' : !hasAddress ? 'Add an address' : !slot ? 'Pick a slot' : 'Place booking';
 
   const place = async () => {
-    if (!q || !addressId || !slot || !citySlug) return;
+    if (!canPlace || !addressId || !slot || !citySlug) return;
     setBusy(true);
     setError(null);
     try {
@@ -214,7 +220,11 @@ export default function Checkout() {
                 {longDate(slot.date)} · {time12(slot.time)}
               </p>
             )}
-            <div className="mt-4">{q ? <BillCard pricing={{ ...q, couponCode: q.coupon?.code }} savings={q.savings} /> : <Skeleton className="h-40" />}</div>
+            <div className="mt-4">{quote.isError ? (
+              <FormError>{quote.error.message}{' '}<button type="button" className="underline" onClick={() => quote.refetch()}>Retry</button></FormError>
+            ) : q?.couponError ? (
+              <FormError>{q.couponError}{' '}<Link to="/cart" className="underline">Edit coupon in cart</Link></FormError>
+            ) : q ? <BillCard pricing={{ ...q, couponCode: q.coupon?.code }} savings={q.savings} /> : <Skeleton className="h-40" />}</div>
             {error && <div className="mt-4 hidden lg:block"><FormError>{error}</FormError></div>}
             <div className="mt-6 hidden lg:block">
               <Button block size="lg" disabled={!canPlace} busy={busy} onClick={place}>

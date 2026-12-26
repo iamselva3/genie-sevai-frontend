@@ -19,6 +19,9 @@ test.describe('customer booking flow', () => {
     await page.getByLabel('Coupon code').fill('GENIE20');
     await page.getByRole('button', { name: 'Apply' }).click();
     await expect(page.getByRole('alert').filter({ hasText: 'Add ₹500 more to use GENIE20' })).toBeVisible();
+    await expect(page.getByRole('button', { name: /Choose address & slot/ })).toBeDisabled();
+    await page.getByRole('button', { name: 'Remove coupon' }).click();
+    await expect(page.getByRole('button', { name: /Choose address & slot/ })).toBeEnabled();
     await page.getByLabel('Coupon code').fill('WELCOME100');
     await page.getByRole('button', { name: 'Apply' }).click();
     await expect(page.getByTestId('bill-total')).toHaveText('₹399');
@@ -61,6 +64,9 @@ test.describe('customer booking flow', () => {
     await expect(slot).toHaveAttribute('aria-pressed', 'true');
     await expect(page.getByTestId('chosen-slot')).toBeVisible();
 
+    await page.getByRole('button', { name: 'Add a new address' }).click();
+    await expect(page.getByRole('button', { name: 'Save your address' })).toBeDisabled();
+    await form.getByRole('button', { name: 'Cancel' }).click();
     await page.getByRole('button', { name: 'Place booking' }).click();
     await expect(page.getByTestId('booking-confirmed')).toContainText('Booking confirmed!');
     const code = (await page.getByTestId('booking-code').innerText()).trim();
