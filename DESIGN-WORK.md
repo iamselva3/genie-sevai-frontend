@@ -107,3 +107,5 @@ Added a cleaning caddy, hammer, and paint roller, bringing the floating hero ill
 Reprocessed the eight hero cutouts from the original artwork using the existing deeper purple colors, with smooth edges and internal detail. The illustrations stay hidden until the hero tiles finish clearing, then move from inside the house to their floating positions in sequence. Verified the order and final positions on phone and desktop, and checked reduced motion.
 
 Reduced all eight floating hero illustrations by about 20 percent on phone and desktop. Verified the new sizes in Chromium.
+
+On phones the house uses 82 percent of the illustration area, leaving more room around it for the floating service artwork.

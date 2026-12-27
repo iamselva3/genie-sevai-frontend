@@ -311,7 +311,7 @@
 }
 
 @media (max-width: 511px) {
-  .hero-visual { max-width: 310px; }
+  .hero-visual { display: grid; place-items: center; max-width: 310px; aspect-ratio: 3 / 2; }
   .hero-prop--ac { left: 0; top: 4%; width: 42px; }
   .hero-prop--dryer { left: 0; bottom: 3%; width: 43px; }
   .hero-prop--barber { right: 1%; top: 0; width: 32px; }
@@ -490,7 +490,7 @@ body:has(.primary-nav a[href="/"][aria-current="page"]:focus-visible) .house-pre
 @media (max-width: 639px) {
   .home-intro { grid-template-columns: 1fr; gap: 20px; }
   .home-intro h1 { font-size: clamp(2.2rem, 9vw, 3rem); }
-  .house-preview { max-width: 310px; }
+  .house-preview { width: 82%; }
   .service-directory { grid-template-columns: 1fr; }
 }
 
