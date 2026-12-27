@@ -54,7 +54,7 @@ function Header() {
 
   return (
     <header className="sticky top-0 z-30 h-[var(--header-h)] border-b border-line bg-paper">
-      <div className="mx-auto grid h-full max-w-[1320px] grid-cols-[auto_1fr_auto] grid-rows-[64px_auto] items-center gap-x-3 px-4 md:grid-cols-[auto_minmax(0,360px)_1fr_auto] md:grid-rows-1 md:gap-x-7 md:px-8">
+      <div className="grid h-full w-full grid-cols-[auto_1fr_auto] grid-rows-[64px_auto] items-center gap-x-3 px-4 md:grid-cols-[auto_minmax(0,360px)_1fr_auto] md:grid-rows-1 md:gap-x-7 md:px-6">
         <Link to="/" aria-label="GenieOne home" className="col-start-1 row-start-1 flex items-center">
           <Wordmark className="w-[64px] md:w-[86px]" />
         </Link>
@@ -197,14 +197,16 @@ export function AppShell({ children }: { children: ReactNode }) {
     window.scrollTo({ top: 0 });
   }, [pathname]);
   return (
-    <div className="app-frame min-h-dvh">
+    <div className="min-h-dvh">
       <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:left-3 focus:top-3 focus:z-[90] focus:rounded-full focus:bg-brand focus:px-4 focus:py-2 focus:font-semibold focus:text-paper">
         Skip to content
       </a>
       <Header />
-      <main id="main">{children}</main>
-      {!NO_FOOTER.some((p) => pathname.startsWith(p)) && <SignOff />}
-      <div className="h-28" aria-hidden />
+      <div className="app-frame">
+        <main id="main">{children}</main>
+        {!NO_FOOTER.some((p) => pathname.startsWith(p)) && <SignOff />}
+        <div className="h-28" aria-hidden />
+      </div>
       <CartPill />
       <BottomNav />
       <Overlays />
