@@ -28,7 +28,7 @@ test('operations: admin assigns a professional, pro runs the job with the PIN, c
   // 2. Customer sees the professional and their service PIN
   const customerCtx = await browser.newContext({ baseURL: WEB_URL });
   const customerPage = await customerCtx.newPage();
-  await customerPage.addInitScript(() => sessionStorage.setItem('sevai:splash', '1'));
+  await customerPage.addInitScript(() => sessionStorage.setItem('genieone:go-intro', '1'));
   await useCustomerSession(customerPage, customer.token);
   await customerPage.goto(`/bookings/${booking.id}`);
   await expect(customerPage.getByRole('heading', { level: 1 })).toHaveText('Pro assigned');

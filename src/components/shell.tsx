@@ -1,5 +1,4 @@
 import { useQuery } from '@tanstack/react-query';
-import clsx from 'clsx';
 import { ArrowRight, CalendarDays, ChevronDown, CircleHelp, Compass, House, MapPin, Search, ShoppingBag, User } from 'lucide-react';
 import { useEffect, type ReactNode } from 'react';
 import { Link, NavLink, useLocation } from 'react-router-dom';
@@ -11,16 +10,8 @@ import { api } from '../lib/api';
 import { initials, rupees, time12 } from '../lib/format';
 import { Overlays } from './overlays';
 
-export function LogoMark({ className }: { className?: string }) {
-  return <img src="/favicon.svg" alt="" className={className} />;
-}
-
-export function Wordmark({ className }: { className?: string }) {
-  return (
-    <span className={clsx('inline-flex items-center gap-2 text-[24px] font-medium tracking-tight text-white', className)}>
-      <LogoMark className="w-12" /> GenieOne
-    </span>
-  );
+function Wordmark({ className = 'w-28' }: { className?: string }) {
+  return <img src="/genieone-logo.svg" width="152" height="104" alt="GenieOne" className={className} />;
 }
 
 const NAV = [
@@ -65,10 +56,7 @@ function Header() {
     <header className="sticky top-0 z-30 h-[var(--header-h)] border-b border-line bg-paper">
       <div className="mx-auto grid h-full max-w-[1320px] grid-cols-[auto_1fr_auto] grid-rows-[64px_auto] items-center gap-x-3 px-4 md:grid-cols-[auto_minmax(0,360px)_1fr_auto] md:grid-rows-1 md:gap-x-7 md:px-8">
         <Link to="/" aria-label="GenieOne home" className="col-start-1 row-start-1 flex items-center">
-          <LogoMark className="size-10 md:hidden" />
-          <span className="hidden md:inline-flex">
-            <Wordmark />
-          </span>
+          <Wordmark className="w-[64px] md:w-[86px]" />
         </Link>
 
         <button
@@ -125,24 +113,15 @@ function Header() {
   );
 }
 
-/** Floating pill navigation, on phones and desktop alike. */
 function BottomNav() {
   return (
-    <nav aria-label="Primary" className="safe-bottom fixed bottom-0 left-1/2 z-40 w-full md:bottom-3 max-w-[540px] -translate-x-1/2">
-      <div className="flex h-[66px] items-stretch justify-around border-t border-line bg-paper md:rounded-[20px] md:border px-1.5 shadow-[0_10px_30px_-10px_rgb(15_23_42/0.3)]">
-        {NAV.map(({ to, label, icon: Icon, end }) => (
-          <NavLink key={to} to={to} end={end} className="group flex flex-1 flex-col items-center justify-center gap-1 text-[11px] font-medium text-mute aria-[current=page]:font-semibold aria-[current=page]:text-brand md:text-[12px]">
-            {({ isActive }) => (
-              <>
-                <span className={clsx('grid h-8 w-12 place-items-center rounded-full transition-colors duration-300', isActive ? 'bg-brand-soft' : 'group-hover:bg-tile')}>
-                  <Icon className="size-[19px]" strokeWidth={isActive ? 2.3 : 1.8} aria-hidden />
-                </span>
-                {label}
-              </>
-            )}
-          </NavLink>
-        ))}
-      </div>
+    <nav aria-label="Primary" className="primary-nav">
+      {NAV.map(({ to, label, icon: Icon, end }) => (
+        <NavLink key={to} to={to} end={end}>
+          <Icon aria-hidden size={21} strokeWidth={1.65} />
+          {label}
+        </NavLink>
+      ))}
     </nav>
   );
 }
@@ -218,7 +197,7 @@ export function AppShell({ children }: { children: ReactNode }) {
     window.scrollTo({ top: 0 });
   }, [pathname]);
   return (
-    <div className="min-h-dvh">
+    <div className="app-frame min-h-dvh">
       <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:left-3 focus:top-3 focus:z-[90] focus:rounded-full focus:bg-brand focus:px-4 focus:py-2 focus:font-semibold focus:text-paper">
         Skip to content
       </a>

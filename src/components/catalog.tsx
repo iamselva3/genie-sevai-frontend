@@ -1,41 +1,25 @@
 import { CatalogPhoto } from './CatalogPhoto';
 import clsx from 'clsx';
-import { Check, Clock, Info, Plus, ShieldCheck, X } from 'lucide-react';
+import { ArrowUpRight, Check, Clock, Info, Plus, ShieldCheck, X } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { useCart } from '../context/cart';
 import { servicePhotoUrl } from '../lib/api';
 import { compact, duration, rupees } from '../lib/format';
-import { categoryIcon } from '../lib/icons';
 import { useTilt } from '../lib/hooks';
 import type { Category, Service } from '../lib/types';
 import { CategoryArt } from './art';
 import { Button, Modal, Pill, Rating, Stepper } from './ui';
 
-/** Category tile: soft tile with an illustration (or the admin's image), name underneath, price badge. */
 export function CategoryTile({ category }: { category: Category }) {
-  const ref = useTilt<HTMLSpanElement>(10);
-  const unavailable = category.bookableCount === 0;
-  const badge = unavailable ? 'Back soon' : category.startingPrice != null ? `from ${rupees(category.startingPrice)}` : null;
-  const Icon = categoryIcon(category.icon);
+  const price = category.bookableCount === 0 ? 'Back soon' : category.startingPrice != null ? `from ${rupees(category.startingPrice)}` : '';
   return (
-    <Link to={`/c/${category.slug}`} data-testid="category-tile" data-slug={category.slug} className="group flex flex-col items-center gap-2 text-center">
-      <span ref={ref} className="tilt relative block aspect-[4/3] w-full rounded-2xl bg-tile transition-colors duration-300 group-hover:bg-brand-soft">
-        <span className="grid size-full place-items-center rounded-2xl border border-line group-hover:border-brand">
-          <Icon aria-hidden className="size-10 text-ink sm:size-12" strokeWidth={1.35} />
-          <span aria-hidden className="absolute right-3 top-1 text-sm text-brand">&#10022;</span>
-        </span>
-        {badge && (
-          <span
-            className={clsx(
-              'absolute -bottom-2 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-md border bg-surface px-1.5 py-px text-[10.5px] font-semibold md:text-[11.5px]',
-              unavailable ? 'border-line-2 text-mute' : 'border-line text-ok',
-            )}
-          >
-            {badge}
-          </span>
-        )}
+    <Link to={`/c/${category.slug}`} data-testid="category-tile" data-slug={category.slug} className="directory-entry">
+      <CategoryArt icon={category.icon} className="directory-art" />
+      <span className="min-w-0">
+        <span className="block font-semibold leading-tight">{category.name}</span>
+        {price && <span className="mt-1 block text-sm text-mute">{price}</span>}
       </span>
-      <span className="mt-1 text-[13px] leading-snug text-ink-2 md:text-[15px]">{category.name}</span>
+      <ArrowUpRight aria-hidden size={18} className="directory-arrow" />
     </Link>
   );
 }

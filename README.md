@@ -10,7 +10,7 @@ The customer website for **GenieOne**, a home-services platform. Customers can b
 
 Stack: React 18, Vite, Tailwind CSS v4, TanStack Query and React Router. Fonts are self-hosted, and the 3D effects are pure CSS.
 
-The customer website on `design-v2` uses midnight navy, slate, white and champagne gold. The previous design is preserved on `backup/sevai-before-genieone`.
+The customer website on `design-v2` uses midnight navy, slate, white and ice blue. The previous design is preserved on `backup/sevai-before-genieone`.
 
 ## Run
 
@@ -37,8 +37,8 @@ Host `dist/` as a static site with an SPA fallback, so unknown paths serve `inde
 ## What's inside
 
 - **Splash screen** (`index.html`): plain HTML/CSS, so it is the first paint. It plays once per session.
-  - The GO monogram and house illustration fade into the home screen. Customers can tap to skip.
-- **Header**: logo; "Next slot ‹time›" (the earliest free slot, live from the API) with your saved address (tap to change city); a wide search bar (Ctrl/⌘K); cart and account. A floating pill navigation sits at the bottom.
+  - The GO letters draw on, the champagne star lights up, and the GenieOne wordmark appears beneath. Open `/?intro` to replay it. Customers can tap to skip.
+- **Header**: logo; "Next slot ‹time›" (the earliest free slot, live from the API) with your saved address (tap to change city); a wide search bar (Ctrl/⌘K); cart and account. Desktop navigation uses a side rail and phones use a bottom bar.
 - **Home**:
   - "What do you need help with?" grid of illustrated category tiles with "from ₹" badges, plus quick fixes under ₹500.
   - Offer banners, managed by the team in the admin panel (**Banners**).
@@ -50,7 +50,7 @@ Host `dist/` as a static site with an SPA fallback, so unknown paths serve `inde
   - Shelves: spotlight, most booked, and rows for individual categories (cards with artwork, a discount tag and a group tag).
   - "How it works", and a footer.
 - **Artwork** (`src/components/art.tsx`):
-  - Soft-3D SVG illustrations, picked by each category's icon key (admins choose the key). Each has its own colour (rose salon, violet grooming, teal cleaning, sky AC and so on).
+  - Local service illustrations in `public/services/` are selected by category icon key and double as photo fallbacks.
   - Banner scenes (bathroom, AC, gift) for banners without a photo.
   - Solid tones only, no gradients.
 - **Booking flow**: category → service sheet → cart (one category at a time, coupons, server-side prices) → Continue with Google (the mobile number is asked once, for the professional) → address → live slots → pay after service → confirmation.
@@ -58,7 +58,7 @@ Host `dist/` as a static site with an SPA fallback, so unknown paths serve `inde
 - **Other pages**: account, help desk, become a professional, terms and privacy.
 ## Brand
 
-The shared GO monogram lives in `public/favicon.svg`. The splash and homepage use the same house illustration from `public/genieone-home.webp`. Colour tokens live in `src/index.css`.
+The shared GO and GenieOne lockup lives in `public/genieone-logo.svg`. The splash uses its animated `#intro` view. The logo-only splash runs for five seconds including its exit. The house illustration appears on the homepage. Colour tokens live in `src/index.css`.
 
 ## End-to-end tests (`e2e/`)
 

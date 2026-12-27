@@ -7,13 +7,29 @@ test.describe('splash screen', () => {
     await page.goto('/');
     const splash = page.locator('#splash');
     await expect(splash).toBeVisible();
-    await expect(splash.locator('.sp-word')).toHaveText('GenieOne');
+    await expect(splash.locator('.sp-emblem .name')).toHaveText('GenieOne');
+    await expect(splash.locator('.letter-g')).toHaveCSS('animation-name', 'draw');
     await expect(splash.locator('.sp-emblem')).toBeVisible();
-    await expect(splash.locator('.sp-house')).toBeVisible();
+    await expect(splash.locator('img')).toHaveCount(0);
     await expect(splash).toHaveCSS('background-color', 'rgb(7, 27, 58)');
     // The splash animates out and is removed from the page.
     await expect(splash).toHaveCount(0, { timeout: 6000 });
     await expect(page.getByRole('heading', { level: 1 })).toContainText('Home services');
+  });
+
+  test('finishes at 2.2 seconds including its logo glide', async ({ page }) => {
+    await page.clock.install();
+    await page.clock.pauseAt(new Date(Date.now() + 1000));
+    await page.goto('/?intro');
+    const splash = page.locator('#splash');
+    await page.clock.runFor(1549);
+    await expect(splash).not.toHaveClass(/exit/);
+    await page.clock.runFor(1);
+    await expect(splash).toHaveClass(/exit/);
+    await page.clock.runFor(649);
+    await expect(splash).toHaveCount(1);
+    await page.clock.runFor(1);
+    await expect(splash).toHaveCount(0);
   });
 
   test('is skipped on later page loads in the same session', async ({ page }) => {

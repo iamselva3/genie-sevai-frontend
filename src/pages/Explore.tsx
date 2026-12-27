@@ -74,14 +74,14 @@ export default function Explore() {
         <h2 id="all-cats" className="text-[20px] font-semibold tracking-[-0.02em] md:text-[24px]">
           All categories
         </h2>
-        <div className="mt-5 grid grid-cols-3 gap-x-3 gap-y-6 sm:grid-cols-4 lg:grid-cols-5 lg:gap-x-5">
+        <div className="service-directory mt-6">
           {cats.isError ? (
             <p className="col-span-full" role="alert">
               Could not load categories.{' '}
               <button type="button" className="font-semibold underline" onClick={() => cats.refetch()}>Retry categories</button>
             </p>
           ) : cats.isLoading || !cats.data
-            ? Array.from({ length: 10 }, (_, i) => <Skeleton key={i} className="aspect-[4/3] w-full rounded-2xl" />)
+            ? Array.from({ length: 10 }, (_, i) => <div key={i} className="directory-entry"><Skeleton className="directory-art" /><Skeleton className="h-4 w-3/4" /></div>)
             : cats.data.categories.map((c) => <CategoryTile key={c.slug} category={c} />)}
         </div>
       </section>

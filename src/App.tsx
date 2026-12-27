@@ -1,6 +1,6 @@
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { lazy, Suspense } from 'react';
-import { BrowserRouter, Route, Routes } from 'react-router-dom';
+import { BrowserRouter, Route, Routes, useLocation } from 'react-router-dom';
 import { AppShell } from './components/shell';
 import { Skeleton } from './components/ui';
 import { AuthProvider } from './context/auth';
@@ -38,6 +38,29 @@ function PageFallback() {
   );
 }
 
+function AnimatedRoutes() {
+  const location = useLocation();
+  return (
+    <div key={location.pathname} className="page-enter">
+      <Routes location={location}>
+        <Route path="/" element={<Home />} />
+        <Route path="/explore" element={<Explore />} />
+        <Route path="/c/:slug" element={<CategoryPage />} />
+        <Route path="/cart" element={<CartPage />} />
+        <Route path="/checkout" element={<Checkout />} />
+        <Route path="/bookings" element={<Bookings />} />
+        <Route path="/bookings/:id" element={<BookingDetail />} />
+        <Route path="/account" element={<Account />} />
+        <Route path="/pro" element={<BecomePro />} />
+        <Route path="/help" element={<Help />} />
+        <Route path="/terms" element={<Terms />} />
+        <Route path="/privacy" element={<Privacy />} />
+        <Route path="*" element={<NotFound />} />
+      </Routes>
+    </div>
+  );
+}
+
 export default function App() {
   return (
     <QueryClientProvider client={queryClient}>
@@ -48,21 +71,7 @@ export default function App() {
               <CartProvider>
                 <AppShell>
                   <Suspense fallback={<PageFallback />}>
-                    <Routes>
-                      <Route path="/" element={<Home />} />
-                      <Route path="/explore" element={<Explore />} />
-                      <Route path="/c/:slug" element={<CategoryPage />} />
-                      <Route path="/cart" element={<CartPage />} />
-                      <Route path="/checkout" element={<Checkout />} />
-                      <Route path="/bookings" element={<Bookings />} />
-                      <Route path="/bookings/:id" element={<BookingDetail />} />
-                      <Route path="/account" element={<Account />} />
-                      <Route path="/pro" element={<BecomePro />} />
-                      <Route path="/help" element={<Help />} />
-                      <Route path="/terms" element={<Terms />} />
-                      <Route path="/privacy" element={<Privacy />} />
-                      <Route path="*" element={<NotFound />} />
-                    </Routes>
+                    <AnimatedRoutes />
                   </Suspense>
                 </AppShell>
               </CartProvider>

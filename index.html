@@ -6,35 +6,94 @@
     <title>GenieOne · Home services, handled</title>
     <meta name="description" content="GenieOne: book verified professionals for cleaning, salon, AC repair, plumbing, electrical work and more. Pick a slot, pay after the job." />
     <meta name="theme-color" content="#071B3A" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=go" />
     <link rel="preload" href="/fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin />
     <script>
       // Show the splash once per browser session.
       (function () {
         try {
-          if (sessionStorage.getItem('sevai:splash')) document.documentElement.classList.add('no-splash');
-          else sessionStorage.setItem('sevai:splash', '1');
+          if (!new URLSearchParams(location.search).has('intro') && sessionStorage.getItem('genieone:go-intro')) document.documentElement.classList.add('no-splash');
+          else sessionStorage.setItem('genieone:go-intro', '1');
         } catch (e) {}
       })();
     </script>
     <style>
-      html,body{background:#071B3A;margin:0}
+      html,body{background:#071B3A;margin:0;scrollbar-width:none}
+      html::-webkit-scrollbar,body::-webkit-scrollbar{display:none}
       .no-splash #splash{display:none}
-      #splash{position:fixed;inset:0;z-index:100;display:grid;place-content:center;justify-items:center;gap:12px;background:#071B3A;color:white;font-family:Geist,system-ui,sans-serif;cursor:pointer;transition:opacity .55s ease}
-      #splash.exit{opacity:0;pointer-events:none}
-      .sp-emblem{width:clamp(85px,18vw,135px);animation:sp-arrive .6s ease-out both}
-      .sp-word{font-size:clamp(32px,6vw,54px);font-weight:500;letter-spacing:-.045em}
-      .sp-house{width:min(84vw,52vh,530px);height:auto;border-radius:20px;margin-top:2vh}
-      @keyframes sp-arrive{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:none}}
-      @media(prefers-reduced-motion:reduce){#splash,.sp-emblem{animation:none;transition:none}}
+      html:not(.no-splash) #root{opacity:0;transition:opacity .45s cubic-bezier(.22,1,.36,1)}
+      html.splash-done #root{opacity:1}
+      html:not(.no-splash):not(.splash-landed) header a[aria-label="GenieOne home"] img{opacity:0}
+      #splash{position:fixed;inset:0;z-index:100;display:grid;place-content:center;justify-items:center;gap:12px;color:white;font-family:Geist,system-ui,sans-serif;cursor:pointer;overflow:hidden;contain:layout style paint}
+      #splash::before{content:'';position:absolute;inset:0;z-index:-1;background:#071B3A;will-change:opacity;transition:opacity .55s cubic-bezier(.22,1,.36,1)}
+      #splash.exit{pointer-events:none}
+      #splash.exit::before{opacity:0}
+      .sp-emblem{width:clamp(145px,26vw,212px);height:auto;will-change:transform;transform-origin:center center;transition:transform .65s cubic-bezier(.22,1,.36,1)}
+      #splash.exit .sp-emblem{transform:translate3d(var(--sp-dx, -38vw),var(--sp-dy, -42vh),0) scale(var(--sp-scale, .4))}
+      @media(prefers-reduced-motion:reduce){#splash,#splash *{animation:none;transition:none}}
     </style>
   </head>
   <body>
     <div id="splash" aria-hidden="true">
-      <img class="sp-emblem" src="/favicon.svg" alt="" />
-      <div class="sp-word">GenieOne</div>
-      <img class="sp-house" src="/genieone-home.webp" width="1080" height="720" alt="" />
+      <!-- genieone-splash-logo -->
     </div>
+    <script>
+      // Snappy intro: holds for 1.55s, then smoothly glides the center logo into the top-left header corner.
+      (() => {
+        const splash = document.getElementById('splash');
+        if (document.documentElement.classList.contains('no-splash')) {
+          splash.remove();
+          return;
+        }
+        const duration = 2200;
+        const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+        const exitMs = reduced ? 0 : 650;
+        let exited = false;
+
+        const startExit = () => {
+          if (exited) return;
+          exited = true;
+          const emblem = splash.querySelector('.sp-emblem');
+          const headerLogo = document.querySelector('header a[aria-label="GenieOne home"] img');
+          if (emblem && !reduced) {
+            const from = emblem.getBoundingClientRect();
+            const to = headerLogo ? headerLogo.getBoundingClientRect() : null;
+            if (to && to.width > 0 && from.width > 0) {
+              const dx = (to.left + to.width / 2) - (from.left + from.width / 2);
+              const dy = (to.top + to.height / 2) - (from.top + from.height / 2);
+              const scale = to.width / from.width;
+              emblem.style.setProperty('--sp-dx', dx.toFixed(1) + 'px');
+              emblem.style.setProperty('--sp-dy', dy.toFixed(1) + 'px');
+              emblem.style.setProperty('--sp-scale', scale.toFixed(3));
+            } else {
+              const isDesktop = window.innerWidth >= 768;
+              const targetW = isDesktop ? 86 : 64;
+              const targetX = (isDesktop ? 32 : 16) + targetW / 2;
+              const targetY = 28;
+              const dx = targetX - (from.left + from.width / 2);
+              const dy = targetY - (from.top + from.height / 2);
+              emblem.style.setProperty('--sp-dx', dx.toFixed(1) + 'px');
+              emblem.style.setProperty('--sp-dy', dy.toFixed(1) + 'px');
+              emblem.style.setProperty('--sp-scale', (targetW / Math.max(1, from.width)).toFixed(3));
+            }
+          }
+          document.documentElement.classList.add('splash-done');
+          requestAnimationFrame(() => {
+            splash.classList.add('exit');
+            setTimeout(() => {
+              document.documentElement.classList.add('splash-landed');
+              splash.remove();
+            }, exitMs);
+          });
+        };
+
+        const exitTimer = setTimeout(startExit, duration - exitMs);
+        splash.addEventListener('click', () => {
+          clearTimeout(exitTimer);
+          startExit();
+        }, { once: true });
+      })();
+    </script>
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>

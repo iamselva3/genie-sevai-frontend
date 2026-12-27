@@ -56,6 +56,17 @@ function Shelf({
 
 /* ---------------- Offer banners ---------------- */
 
+// Previously published offers can still carry the original preset colours.
+const offerSurfaces: Record<string, string> = {
+  '#FFD43B': '#BCDDE9',
+  '#5B3FD9': '#25476C',
+  '#D7F0EA': '#D7E9F0',
+};
+
+function offerSurface(background: string) {
+  return offerSurfaces[background.toUpperCase()] ?? background;
+}
+
 function PriceSeal({ price, mrp, dark }: { price: number; mrp: number; dark?: boolean }) {
   return (
     <span
@@ -76,7 +87,7 @@ function PriceSeal({ price, mrp, dark }: { price: number; mrp: number; dark?: bo
 function BannerArt({ banner }: { banner: Banner }) {
   if (banner.art === 'bathroom') return <BathroomBanner className="absolute bottom-0 right-0 h-[96%] w-auto" />;
   if (banner.art === 'ac') return <AcBanner className="absolute bottom-[4%] right-0 h-[80%] w-auto" />;
-  if (banner.art === 'gift') return <GiftBanner onDark={banner.textTone === 'light'} hole={banner.background} className="absolute bottom-0 right-0 h-[88%] w-auto" />;
+  if (banner.art === 'gift') return <GiftBanner onDark={banner.textTone === 'light'} hole={offerSurface(banner.background)} className="absolute bottom-0 right-0 h-[88%] w-auto" />;
   return null;
 }
 
@@ -219,7 +230,7 @@ function OfferBanners({ banners }: { banners: Banner[] }) {
             ref={(el) => {
               if (el) el.inert = n !== current;
             }}
-            style={{ backgroundColor: b.background }}
+            style={{ backgroundColor: offerSurface(b.background) }}
             className={clsx(
               'promo-slide overflow-hidden rounded-3xl p-5 sm:p-7 md:p-9',
               b.textTone === 'light' ? 'text-white' : 'text-paper',
@@ -261,8 +272,8 @@ const PROMISES = ['Trained, background-verified professionals', 'Fixed prices, s
 function ShieldBadge() {
   return (
     <svg viewBox="0 0 40 44" className="h-10 w-9 flex-none" aria-hidden>
-      <path d="M20 2 36 8v12c0 11-7 18-16 22C11 38 4 31 4 20V8Z" fill="#D6B46A" />
-      <path d="M20 2 36 8v12c0 11-7 18-16 22Z" fill="#BC9654" />
+      <path d="M20 2 36 8v12c0 11-7 18-16 22C11 38 4 31 4 20V8Z" fill="#b3e9f7" />
+      <path d="M20 2 36 8v12c0 11-7 18-16 22Z" fill="#78abbc" />
       <path d="m12.5 21.5 5.2 5.2 10-11" fill="none" stroke="#071B3A" strokeWidth="3.4" strokeLinecap="round" strokeLinejoin="round" />
     </svg>
   );
@@ -360,26 +371,24 @@ export default function Home() {
     <>
       {/* Full height while loading, so the shelves below never start on screen and then jump. */}
       <section className={clsx('mx-auto max-w-[1320px] px-4 pt-6 md:px-8 md:pt-10', loading && 'min-h-[100dvh]')}>
-        <div className="mb-8 grid items-center gap-4 border-b border-line pb-6 text-center md:grid-cols-[1fr_1.15fr] md:pb-9 md:text-left">
-          <div className="md:pl-5">
-            <img src="/favicon.svg" width="96" height="62" className="mx-auto w-20 md:mx-0 md:w-24" alt="" />
-            <p className="mt-1 text-3xl font-medium tracking-tight md:text-5xl">GenieOne</p>
-            <h1 className="mt-4 text-xl font-medium leading-tight text-ink-2 md:mt-6 md:text-3xl">Home services, booked in seconds</h1>
-            <a href="#service-categories" className="mt-6 hidden items-center gap-2 rounded-full bg-brand px-5 py-3 font-semibold text-paper md:inline-flex">
+        <div className="home-intro">
+          <div>
+            <h1 className="display max-w-[12ch] text-[clamp(2.45rem,5vw,4.75rem)]">Home services, booked in seconds</h1>
+            <a href="#service-categories" className="mt-6 inline-flex items-center gap-3 border-b border-brand pb-1 font-semibold text-brand">
               Find a service <ArrowRight className="size-4" aria-hidden />
             </a>
           </div>
-          <img src="/genieone-home.webp" alt="" width="1080" height="720" fetchPriority="high" className="mx-auto w-full max-w-[580px] rounded-3xl" />
+          <img src="/genieone-home.webp" alt="" width="1080" height="720" fetchPriority="high" className="w-full max-w-xl justify-self-center" />
         </div>
-        <div className="grid items-start gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.02fr)] lg:gap-14">
+        <div>
           <div>
-            <div id="service-categories" className="scroll-mt-4">
-              <h2 className="text-[17px] font-medium text-mute md:text-[19px]">What do you need help with?</h2>
-              <div className="mt-5 grid grid-cols-3 gap-x-3 gap-y-6 md:gap-x-4 md:gap-y-8" data-testid="category-grid">
+            <div id="service-categories">
+              <h2 className="display mb-5 text-[clamp(1.5rem,3vw,2.5rem)] max-md:sr-only">What do you need help with?</h2>
+              <div className="service-directory home-category-grid" data-testid="category-grid">
                 {loading
-                  ? Array.from({ length: 12 }, (_, i) => (
-                      <div key={i} className="flex flex-col items-center gap-2">
-                        <Skeleton className="aspect-[4/3] w-full rounded-2xl" />
+                  ? Array.from({ length: 10 }, (_, i) => (
+                      <div key={i} className="directory-entry">
+                        <Skeleton className="directory-art" />
                         <Skeleton className="h-4 w-3/4" />
                       </div>
                     ))
@@ -409,13 +418,13 @@ export default function Home() {
             </div>
           </div>
 
-          <div className="space-y-8 lg:pt-11">
+          <div className="mt-12 grid items-center gap-8 lg:grid-cols-2">
             {loading ? (
               <Skeleton className="h-[200px] rounded-3xl sm:h-[240px] md:h-[300px]" />
             ) : (
               (data?.banners?.length ?? 0) > 0 && <OfferBanners banners={data!.banners!} />
             )}
-            <hr className="border-line" />
+
             <Promises />
             {data && (
               <p className="flex items-center gap-2.5 rounded-2xl bg-brand-mist px-4 py-3 text-[14px] text-ink-3">

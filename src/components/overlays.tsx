@@ -13,7 +13,6 @@ import { api, categoryPhotoUrl, servicePhotoUrl } from '../lib/api';
 import { rupees } from '../lib/format';
 import { GoogleCancelled, googleAccessToken, googleReady, loadGoogle } from '../lib/google';
 import { useDebounced, useScrollLock } from '../lib/hooks';
-import { categoryIcon } from '../lib/icons';
 import { detectCurrentLocation, lookupPincode, matchServiceCity } from '../lib/location';
 import { CategoryArt } from './art';
 import { ContactForm, needsContact } from './contact';
@@ -345,14 +344,7 @@ function SearchOverlay() {
                         {photo ? (
                           <CatalogPhoto icon={c.icon} src={photo} alt={c.name} className="size-full object-cover" />
                         ) : (
-                          (() => {
-                            const Icon = categoryIcon(c.icon);
-                            return (
-                              <span className="grid size-full place-items-center">
-                                <Icon className="size-5" aria-hidden />
-                              </span>
-                            );
-                          })()
+                          <CategoryArt icon={c.icon} className="size-full object-contain" />
                         )}
                       </span>
                       <span className="text-[15px] font-semibold">{c.name}</span>

@@ -30,7 +30,7 @@ export const test = base.extend<{ skipSplash: boolean }>({
     if (skipSplash) {
       await page.addInitScript(() => {
         try {
-          sessionStorage.setItem('sevai:splash', '1');
+          sessionStorage.setItem('genieone:go-intro', '1');
         } catch {
           /* ignore */
         }

@@ -15,7 +15,7 @@ import { useScrollLock } from '../lib/hooks';
 
 /* ---------------- Button ---------------- */
 
-/** ink = primary (Signal Yellow), sun = outlined accent (e.g. "Add"), outline = neutral, ghost, danger. */
+/** ink = primary action, sun = outlined accent (e.g. "Add"), outline = neutral, ghost, danger. */
 type Variant = 'ink' | 'sun' | 'outline' | 'ghost' | 'danger';
 type Size = 'sm' | 'md' | 'lg';
 
