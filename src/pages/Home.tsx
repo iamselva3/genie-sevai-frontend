@@ -233,7 +233,7 @@ function OfferBanners({ banners }: { banners: Banner[] }) {
             style={{ backgroundColor: offerSurface(b.background) }}
             className={clsx(
               'promo-slide overflow-hidden rounded-3xl p-5 sm:p-7 md:p-9',
-              b.textTone === 'light' ? 'text-white' : 'text-paper',
+              b.textTone === 'light' ? 'text-white' : 'text-ink',
               n === current && 'is-active',
               count > 1 && n === prev && n !== current && 'is-prev',
             )}
