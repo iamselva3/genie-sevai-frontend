@@ -20,11 +20,11 @@ type Variant = 'ink' | 'sun' | 'outline' | 'ghost' | 'danger';
 type Size = 'sm' | 'md' | 'lg';
 
 const VARIANTS: Record<Variant, string> = {
-  ink: 'bg-sun text-paper shadow-[0_1px_2px_rgb(41_29_0/0.12)] hover:bg-sun-deep',
-  sun: 'bg-surface text-ink border border-line-2 hover:bg-sun-soft hover:border-brand',
-  outline: 'bg-surface text-ink border border-line-2 hover:border-brand',
+  ink: 'bg-brand text-white shadow-[0_2px_6px_rgb(116_48_223/0.24)] hover:bg-brand-light',
+  sun: 'bg-white text-brand border border-line-2 hover:bg-brand-mist hover:border-brand',
+  outline: 'bg-white text-ink border border-line-2 hover:border-brand',
   ghost: 'bg-transparent text-ink hover:bg-tile',
-  danger: 'bg-bad text-paper hover:opacity-90',
+  danger: 'bg-bad text-white hover:opacity-90',
 };
 const SIZES: Record<Size, string> = {
   sm: 'h-9 px-3.5 text-[13px] gap-1.5 rounded-lg',

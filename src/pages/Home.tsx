@@ -58,9 +58,9 @@ function Shelf({
 
 // Previously published offers can still carry the original preset colours.
 const offerSurfaces: Record<string, string> = {
-  '#FFD43B': '#BCDDE9',
-  '#5B3FD9': '#25476C',
-  '#D7F0EA': '#D7E9F0',
+  '#FFD43B': '#EFE8FC',
+  '#5B3FD9': '#16092A',
+  '#D7F0EA': '#F6F2FD',
 };
 
 function offerSurface(background: string) {
@@ -72,7 +72,7 @@ function PriceSeal({ price, mrp, dark }: { price: number; mrp: number; dark?: bo
     <span
       className={clsx(
         'absolute right-[4%] top-[8%] z-10 grid size-[74px] rotate-[-8deg] place-items-center rounded-full text-center leading-none shadow-block md:size-[92px]',
-        dark ? 'bg-surface text-ink' : 'bg-paper text-white',
+        dark ? 'bg-white text-brand-deep' : 'bg-brand-deep text-white',
       )}
     >
       <span>
@@ -163,7 +163,7 @@ function BannerSlide({ banner, first, onCoupon }: { banner: Banner; first: boole
             onCoupon={onCoupon}
             className={clsx(
               'mt-3.5 inline-flex h-10 items-center gap-2 rounded-xl px-4 text-[14px] font-semibold transition-transform active:scale-[0.98] md:mt-4 md:h-11 md:px-5',
-              light ? 'bg-surface text-ink' : 'bg-paper text-white',
+              light ? 'bg-white text-brand-deep' : 'bg-brand text-white',
             )}
           >
             {banner.ctaLabel} <ArrowRight className="size-4" aria-hidden />
@@ -269,37 +269,6 @@ function OfferBanners({ banners }: { banners: Banner[] }) {
 
 const PROMISES = ['Trained, background-verified professionals', 'Fixed prices, shown before you book', 'Pay only after the job is done', 'Free re-visit if something isn’t right'];
 
-function ShieldBadge() {
-  return (
-    <svg viewBox="0 0 40 44" className="h-10 w-9 flex-none" aria-hidden>
-      <path d="M20 2 36 8v12c0 11-7 18-16 22C11 38 4 31 4 20V8Z" fill="#b3e9f7" />
-      <path d="M20 2 36 8v12c0 11-7 18-16 22Z" fill="#78abbc" />
-      <path d="m12.5 21.5 5.2 5.2 10-11" fill="none" stroke="#071B3A" strokeWidth="3.4" strokeLinecap="round" strokeLinejoin="round" />
-    </svg>
-  );
-}
-
-function Promises() {
-  return (
-    <section aria-labelledby="promise-title">
-      <div className="flex items-center gap-3.5">
-        <ShieldBadge />
-        <h2 id="promise-title" className="text-[22px] font-semibold tracking-[-0.02em] md:text-[26px]">
-          Our promises
-        </h2>
-      </div>
-      <ul className="mt-5 space-y-4">
-        {PROMISES.map((p) => (
-          <li key={p} className="flex items-center gap-3.5 text-[15px] text-ink-2 md:text-[16.5px]">
-            <Check className="size-5 flex-none text-brand" strokeWidth={2.5} aria-hidden />
-            {p}
-          </li>
-        ))}
-      </ul>
-    </section>
-  );
-}
-
 /* ---------------- Tiles ---------------- */
 
 function QuickTile({ service }: { service: Service }) {
@@ -371,71 +340,83 @@ export default function Home() {
     <>
       {/* Full height while loading, so the shelves below never start on screen and then jump. */}
       <section className={clsx('mx-auto max-w-[1320px] px-4 pt-6 md:px-8 md:pt-10', loading && 'min-h-[100dvh]')}>
-        <div className="home-intro">
+        <div className="grid items-center gap-8 rounded-3xl border border-line bg-brand-mist p-6 md:p-10 lg:grid-cols-[minmax(0,1.02fr)_minmax(0,1fr)] lg:gap-12">
           <div>
-            <h1 className="display max-w-[12ch] text-[clamp(2.45rem,5vw,4.75rem)]">Home services, booked in seconds</h1>
-            <a href="#service-categories" className="mt-6 inline-flex items-center gap-3 border-b border-brand pb-1 font-semibold text-brand">
-              Find a service <ArrowRight className="size-4" aria-hidden />
-            </a>
-          </div>
-          <img src="/genieone-home.webp" alt="" width="1080" height="720" fetchPriority="high" className="w-full max-w-xl justify-self-center" />
-        </div>
-        <div>
-          <div>
-            <div id="service-categories">
-              <h2 className="display mb-5 text-[clamp(1.5rem,3vw,2.5rem)] max-md:sr-only">What do you need help with?</h2>
-              <div className="service-directory home-category-grid" data-testid="category-grid">
-                {loading
-                  ? Array.from({ length: 10 }, (_, i) => (
-                      <div key={i} className="directory-entry">
-                        <Skeleton className="directory-art" />
-                        <Skeleton className="h-4 w-3/4" />
-                      </div>
-                    ))
-                  : categories.map((c) => <CategoryTile key={c.slug} category={c} />)}
-              </div>
-              {loading && (
-                // Same footprint as "Quick fixes" below, so nothing jumps when the real content arrives.
-                <div aria-hidden>
-                  <Skeleton className="mt-10 h-6 w-48" />
-                  <div className="mt-5 grid grid-cols-3 gap-x-3 md:gap-x-4">
-                    {Array.from({ length: 3 }, (_, i) => (
-                      <Skeleton key={i} className="aspect-[4/3] w-full rounded-2xl" />
-                    ))}
-                  </div>
-                </div>
-              )}
-              {quick.length > 0 && (
-                <>
-                  <h2 className="mt-10 text-[17px] font-semibold md:text-[19px]">Quick fixes under ₹500</h2>
-                  <div className="mt-5 grid grid-cols-3 gap-x-3 gap-y-6 md:gap-x-4">
-                    {quick.map((s) => (
-                      <QuickTile key={s.id} service={s} />
-                    ))}
-                  </div>
-                </>
-              )}
+            <span className="inline-flex items-center gap-2 rounded-full bg-brand-soft px-3 py-1 text-[11.5px] font-bold uppercase tracking-[0.1em] text-brand">
+              Verified home services
+            </span>
+            <h1 className="display mt-4 max-w-[13ch] text-[clamp(2.25rem,4.5vw,3.9rem)] text-ink">
+              Home services, <span className="text-brand">booked in seconds</span>
+            </h1>
+            <p className="mt-4 max-w-md text-[15.5px] leading-relaxed text-mute">
+              Fixed upfront prices, trained professionals, and pay only after the job is done.
+            </p>
+            <div className="mt-6 flex flex-wrap items-center gap-3">
+              <a
+                href="#service-categories"
+                className="inline-flex h-12 items-center gap-2 rounded-xl bg-brand px-6 text-[15px] font-semibold text-white transition-colors hover:bg-brand-light"
+              >
+                Explore services <ArrowRight className="size-4" aria-hidden />
+              </a>
+              <Link
+                to="/explore"
+                className="inline-flex h-12 items-center gap-2 rounded-xl border border-line-2 bg-white px-5 text-[15px] font-semibold text-ink transition-colors hover:border-brand hover:text-brand"
+              >
+                Browse all
+              </Link>
             </div>
-          </div>
-
-          <div className="mt-12 grid items-center gap-8 lg:grid-cols-2">
-            {loading ? (
-              <Skeleton className="h-[200px] rounded-3xl sm:h-[240px] md:h-[300px]" />
-            ) : (
-              (data?.banners?.length ?? 0) > 0 && <OfferBanners banners={data!.banners!} />
-            )}
-
-            <Promises />
             {data && (
-              <p className="flex items-center gap-2.5 rounded-2xl bg-brand-mist px-4 py-3 text-[14px] text-ink-3">
+              <p className="mt-6 inline-flex items-center gap-2.5 rounded-full border border-line bg-white px-4 py-2 text-[13.5px] text-ink-2">
                 <span className="size-2 flex-none animate-pulse-soft rounded-full bg-ok" aria-hidden />
                 <span>
-                  <strong className="font-semibold text-ink">{data.stats.professionals} professionals</strong> working in {city?.name ?? 'your city'}
-                  {data.stats.averageRating ? ` · rated ${data.stats.averageRating.toFixed(1)} on average` : ''}
+                  <strong className="font-semibold text-ink">{data.stats.professionals} pros</strong> active in {city?.name ?? 'your city'}
+                  {data.stats.averageRating ? ` · ★ ${data.stats.averageRating.toFixed(1)}` : ''}
                 </span>
               </p>
             )}
           </div>
+
+          <div>
+            {loading ? (
+              <Skeleton className="h-[220px] rounded-3xl sm:h-[260px] md:h-[300px]" />
+            ) : (
+              (data?.banners?.length ?? 0) > 0 && <OfferBanners banners={data!.banners!} />
+            )}
+          </div>
+        </div>
+
+        <div id="service-categories" className="mt-12 md:mt-14">
+          <div className="mb-6 flex items-end justify-between gap-4">
+            <div>
+              <h2 className="display text-[24px] md:text-[32px]">What do you need help with?</h2>
+              <p className="mt-1 text-[14.5px] text-mute">Pick a category to view fixed prices and live slots.</p>
+            </div>
+            <Link to="/explore" className="hidden items-center gap-1 text-[14px] font-semibold text-brand hover:text-brand-light sm:inline-flex">
+              View all <ArrowRight className="size-4" aria-hidden />
+            </Link>
+          </div>
+
+          <div className="grid grid-cols-2 gap-3.5 sm:grid-cols-3 md:gap-4 lg:grid-cols-5" data-testid="category-grid">
+            {loading
+              ? Array.from({ length: 10 }, (_, i) => (
+                  <div key={i} className="rounded-2xl border border-line bg-white p-3">
+                    <Skeleton className="aspect-[4/3] w-full rounded-xl" />
+                    <Skeleton className="mt-3 h-4 w-3/4" />
+                  </div>
+                ))
+              : categories.map((c) => <CategoryTile key={c.slug} category={c} />)}
+          </div>
+
+          {quick.length > 0 && (
+            <div className="mt-10 rounded-3xl border border-line bg-brand-mist p-5 md:p-7">
+              <h2 className="text-[18px] font-semibold text-ink md:text-[20px]">Quick fixes under ₹500</h2>
+              <div className="mt-4 grid grid-cols-2 gap-3.5 sm:grid-cols-3 md:gap-5">
+                {quick.map((s) => (
+                  <QuickTile key={s.id} service={s} />
+                ))}
+              </div>
+            </div>
+          )}
         </div>
       </section>
 
@@ -466,24 +447,40 @@ export default function Home() {
       ))}
 
       <section className="lazy-section mx-auto max-w-[1320px] px-4 pt-16 md:px-8 md:pt-20" aria-labelledby="how-title">
-        <div className="rounded-3xl bg-brand-mist p-6 md:p-10">
-          <h2 id="how-title" className="text-[22px] font-semibold tracking-[-0.02em] md:text-[28px]">
-            How GenieOne works
-          </h2>
-          <ol className="mt-7 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-            {STEPS.map(({ icon: Icon, title, text }, i) => (
-              <li key={title} className="flex gap-4">
-                <span className="relative grid size-12 flex-none place-items-center rounded-2xl bg-surface text-brand shadow-block">
-                  <Icon className="size-5" aria-hidden />
-                  <span className="absolute -right-1.5 -top-1.5 grid size-5 place-items-center rounded-full bg-sun text-[11px] font-bold text-paper">{i + 1}</span>
-                </span>
-                <span>
-                  <span className="block text-[15.5px] font-semibold">{title}</span>
-                  <span className="mt-1 block text-[14px] text-mute">{text}</span>
-                </span>
-              </li>
-            ))}
-          </ol>
+        <div className="rounded-3xl bg-brand-deep p-6 text-white md:p-10">
+          <div className="grid gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.4fr)]">
+            <div>
+              <span className="inline-block rounded-full bg-white/10 px-3 py-1 text-[11px] font-bold uppercase tracking-[0.1em] text-brand-light">
+                Our promises
+              </span>
+              <h2 id="how-title" className="mt-3 text-[24px] font-semibold tracking-[-0.02em] text-white md:text-[30px]">
+                How GenieOne works
+              </h2>
+              <ul className="mt-5 space-y-3">
+                {PROMISES.map((p) => (
+                  <li key={p} className="flex items-center gap-3 text-[14.5px] text-white/80">
+                    <Check className="size-4 flex-none text-brand-light" strokeWidth={2.5} aria-hidden />
+                    {p}
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            <ol className="grid gap-4 sm:grid-cols-2">
+              {STEPS.map(({ icon: Icon, title, text }, i) => (
+                <li key={title} className="flex gap-4 rounded-2xl border border-white/10 bg-white/[0.04] p-4">
+                  <span className="relative grid size-11 flex-none place-items-center rounded-xl bg-brand text-white">
+                    <Icon className="size-5" aria-hidden />
+                    <span className="absolute -right-1.5 -top-1.5 grid size-5 place-items-center rounded-full bg-white text-[11px] font-bold text-brand-deep">{i + 1}</span>
+                  </span>
+                  <span>
+                    <span className="block text-[15px] font-semibold text-white">{title}</span>
+                    <span className="mt-1 block text-[13.5px] text-white/70">{text}</span>
+                  </span>
+                </li>
+              ))}
+            </ol>
+          </div>
         </div>
       </section>
     </>

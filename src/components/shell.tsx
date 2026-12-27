@@ -10,8 +10,12 @@ import { api } from '../lib/api';
 import { initials, rupees, time12 } from '../lib/format';
 import { Overlays } from './overlays';
 
-function Wordmark({ className = 'w-28' }: { className?: string }) {
-  return <img src="/genieone-logo.svg" width="152" height="104" alt="GenieOne" className={className} />;
+function Wordmark({ className = 'w-24' }: { className?: string }) {
+  return (
+    <span className="inline-flex items-center rounded-xl bg-brand-deep px-2.5 py-1">
+      <img src="/genieone-logo.svg" width="152" height="104" alt="GenieOne" className={className} />
+    </span>
+  );
 }
 
 const NAV = [
@@ -53,10 +57,10 @@ function Header() {
     (home ? `${home.label} · ${[home.line1, home.line2].filter(Boolean).join(', ')}` : city ? `${city.name}, ${city.state}` : 'Choose your city');
 
   return (
-    <header className="sticky top-0 z-30 h-[var(--header-h)] border-b border-line bg-paper">
-      <div className="grid h-full w-full grid-cols-[auto_1fr_auto] grid-rows-[64px_auto] items-center gap-x-3 px-4 md:grid-cols-[auto_minmax(0,360px)_1fr_auto] md:grid-rows-1 md:gap-x-7 md:px-6">
+    <header className="sticky top-0 z-30 h-[var(--header-h)] border-b border-line bg-white/95 backdrop-blur-sm">
+      <div className="mx-auto grid h-full max-w-[1320px] grid-cols-[auto_1fr_auto] grid-rows-[64px_auto] items-center gap-x-3 px-4 md:grid-cols-[auto_minmax(0,260px)_1fr_auto_auto] md:grid-rows-1 md:gap-x-5 md:px-8">
         <Link to="/" aria-label="GenieOne home" className="col-start-1 row-start-1 flex items-center">
-          <Wordmark className="w-[64px] md:w-[86px]" />
+          <Wordmark className="w-[54px] md:w-[68px]" />
         </Link>
 
         <button
@@ -66,16 +70,16 @@ function Header() {
           className="group col-start-2 row-start-1 min-w-0 text-left"
           aria-label={`Change location, currently ${city?.name ?? 'not set'}`}
         >
-          <span className="block truncate text-[17px] font-semibold leading-tight tracking-[-0.01em] md:text-[21px]">
+          <span className="block truncate text-[15px] font-semibold leading-tight tracking-[-0.01em] text-ink md:text-[17px]">
             {next ? (
               <>
-                Next slot <span className="text-ok">{next.time}</span> <span className="text-[0.8em] font-medium text-mute">{next.when}</span>
+                Next slot <span className="text-brand">{next.time}</span> <span className="text-[0.85em] font-medium text-mute">{next.when}</span>
               </>
             ) : (
               <>Slots 8 AM – 8 PM</>
             )}
           </span>
-          <span className="mt-0.5 flex items-center gap-1 text-[12.5px] text-mute md:text-[13.5px]">
+          <span className="mt-0.5 flex items-center gap-1 text-[12px] text-mute md:text-[13px]">
             <MapPin className="size-3.5 flex-none text-brand" aria-hidden />
             <span className="truncate">{where}</span>
             <ChevronDown className="size-3.5 flex-none transition-transform group-hover:translate-y-0.5" aria-hidden />
@@ -86,25 +90,41 @@ function Header() {
           type="button"
           onClick={openSearch}
           aria-label="Search services"
-          className="col-span-3 col-start-1 row-start-2 flex h-11 items-center gap-3 self-start rounded-xl border border-line-2 bg-surface px-4 text-left text-[14.5px] text-mute transition-colors hover:border-brand md:col-span-1 md:col-start-3 md:row-start-1 md:h-12 md:self-center md:text-[15px]"
+          className="col-span-3 col-start-1 row-start-2 flex h-11 items-center gap-3 self-start rounded-xl border border-line-2 bg-brand-mist px-4 text-left text-[14px] text-mute transition-colors hover:border-brand md:col-span-1 md:col-start-3 md:row-start-1 md:h-11 md:self-center"
         >
-          <Search className="size-[18px] flex-none text-ink-3" aria-hidden />
+          <Search className="size-[17px] flex-none text-brand" aria-hidden />
           <span className="flex-1 truncate">Search “AC service”, “deep cleaning”…</span>
-          <kbd className="hidden rounded-md border border-line px-1.5 py-0.5 font-mono text-[11px] text-mute lg:inline">Ctrl K</kbd>
+          <kbd className="hidden rounded-md border border-line-2 bg-white px-1.5 py-0.5 font-mono text-[11px] text-mute lg:inline">Ctrl K</kbd>
         </button>
 
-        <div className="col-start-3 row-start-1 flex items-center gap-2 md:col-start-4">
-          <Link to="/cart" aria-label={`Cart, ${count} items`} className="relative grid size-11 place-items-center rounded-full border border-line-2 bg-surface transition-colors hover:border-brand">
-            <ShoppingBag className="size-5" aria-hidden />
-            {count > 0 && <span className="absolute -right-1 -top-1 grid size-5 place-items-center rounded-full border-2 border-white bg-brand text-[10px] font-bold text-paper">{count}</span>}
+        <nav aria-label="Desktop navigation" className="hidden items-center gap-1 lg:col-start-4 lg:row-start-1 lg:flex">
+          {NAV.filter((n) => n.to !== '/' && n.to !== '/account').map(({ to, label }) => (
+            <NavLink
+              key={to}
+              to={to}
+              className={({ isActive }) =>
+                `rounded-xl px-3.5 py-2 text-[14px] font-semibold transition-colors ${
+                  isActive ? 'bg-brand-soft text-brand' : 'text-ink-3 hover:bg-tile hover:text-ink'
+                }`
+              }
+            >
+              {label}
+            </NavLink>
+          ))}
+        </nav>
+
+        <div className="col-start-3 row-start-1 flex items-center gap-2 md:col-start-4 lg:col-start-5">
+          <Link to="/cart" aria-label={`Cart, ${count} items`} className="relative grid size-10 place-items-center rounded-full border border-line-2 bg-white text-ink transition-colors hover:border-brand hover:text-brand">
+            <ShoppingBag className="size-[18px]" aria-hidden />
+            {count > 0 && <span className="absolute -right-1 -top-1 grid size-5 place-items-center rounded-full border-2 border-white bg-brand text-[10px] font-bold text-white">{count}</span>}
           </Link>
           {customer ? (
-            <Link to="/account" aria-label="Your account" className="grid size-11 place-items-center rounded-full bg-brand text-[13px] font-semibold text-paper">
+            <Link to="/account" aria-label="Your account" className="grid size-10 place-items-center rounded-full bg-brand-deep text-[13px] font-semibold text-white">
               {initials(customer.name || 'You')}
             </Link>
           ) : (
-            <button type="button" onClick={() => !token && openAuth()} aria-label="Sign in" className="grid size-11 place-items-center rounded-full border border-line-2 bg-surface transition-colors hover:border-brand">
-              <User className="size-5" aria-hidden />
+            <button type="button" onClick={() => !token && openAuth()} aria-label="Sign in" className="grid size-10 place-items-center rounded-full border border-line-2 bg-white text-ink transition-colors hover:border-brand hover:text-brand">
+              <User className="size-[18px]" aria-hidden />
             </button>
           )}
         </div>
@@ -134,18 +154,18 @@ function CartPill() {
     <Link
       to="/cart"
       data-testid="cart-pill"
-      className="fixed inset-x-3 bottom-[90px] z-40 flex animate-rise items-center gap-3 rounded-2xl bg-brand px-4 py-3 text-paper shadow-block-lg md:inset-x-auto md:bottom-[96px] md:right-6 md:w-[340px]"
+      className="fixed inset-x-3 bottom-[84px] z-40 flex animate-rise items-center gap-3 rounded-2xl bg-brand-deep px-4 py-3 text-white shadow-block-lg md:inset-x-auto md:bottom-8 md:right-6 md:w-[340px]"
     >
-      <span className="grid size-10 place-items-center rounded-xl bg-white/15">
-        <ShoppingBag className="size-5" aria-hidden />
+      <span className="grid size-10 place-items-center rounded-xl bg-brand">
+        <ShoppingBag className="size-5 text-white" aria-hidden />
       </span>
       <span className="min-w-0 flex-1 leading-tight">
         <span className="block text-[15px] font-semibold">
           {count} item{count > 1 ? 's' : ''} · {rupees(subtotal)}
         </span>
-        <span className="block truncate text-[12px] text-paper/80">{cart.category?.name}</span>
+        <span className="block truncate text-[12px] text-white/75">{cart.category?.name}</span>
       </span>
-      <span className="inline-flex items-center gap-1 text-[14px] font-semibold">
+      <span className="inline-flex items-center gap-1 text-[14px] font-semibold text-brand-light">
         View cart <ArrowRight className="size-4" aria-hidden />
       </span>
     </Link>
@@ -161,19 +181,19 @@ export function SignOff() {
     { title: 'Legal', links: [['Terms of service', '/terms'], ['Privacy policy', '/privacy']] },
   ];
   return (
-    <footer aria-label="More from GenieOne" className="lazy-section mt-20 border-t border-line bg-paper [contain-intrinsic-size:auto_360px]">
+    <footer aria-label="More from GenieOne" className="lazy-section mt-20 bg-brand-deep text-white [contain-intrinsic-size:auto_360px]">
       <div className="mx-auto grid max-w-[1320px] gap-10 px-4 py-12 md:grid-cols-[1.4fr_1fr_1fr_1fr] md:px-8 md:py-16">
         <div>
           <Wordmark />
-          <p className="mt-4 max-w-xs text-[14px] leading-relaxed text-mute">Verified professionals at your door, any day from 8 AM to 8 PM. Fixed prices, and you pay only after the job.</p>
+          <p className="mt-4 max-w-xs text-[14px] leading-relaxed text-white/70">Verified professionals at your door, any day from 8 AM to 8 PM. Fixed prices, and you pay only after the job.</p>
         </div>
         {cols.map((c) => (
           <div key={c.title}>
-            <p className="mb-3 text-[13px] font-semibold text-ink">{c.title}</p>
-            <ul className="space-y-2.5 text-[14px] text-mute">
+            <p className="mb-3 text-[13px] font-semibold text-white">{c.title}</p>
+            <ul className="space-y-2.5 text-[14px] text-white/70">
               {c.links.map(([label, to]) => (
                 <li key={to}>
-                  <Link className="hover:text-brand" to={to}>
+                  <Link className="transition-colors hover:text-brand-light" to={to}>
                     {label}
                   </Link>
                 </li>
@@ -182,8 +202,8 @@ export function SignOff() {
           </div>
         ))}
       </div>
-      <div className="border-t border-line">
-        <p className="mx-auto max-w-[1320px] px-4 py-5 text-[13px] text-mute md:px-8">© {year} GenieOne · Made in Tamil Nadu</p>
+      <div className="border-t border-white/10">
+        <p className="mx-auto max-w-[1320px] px-4 py-5 text-[13px] text-white/60 md:px-8">© {year} GenieOne · Made in Tamil Nadu</p>
       </div>
     </footer>
   );
@@ -202,11 +222,9 @@ export function AppShell({ children }: { children: ReactNode }) {
         Skip to content
       </a>
       <Header />
-      <div className="app-frame">
-        <main id="main">{children}</main>
-        {!NO_FOOTER.some((p) => pathname.startsWith(p)) && <SignOff />}
-        <div className="h-28" aria-hidden />
-      </div>
+      <main id="main">{children}</main>
+      {!NO_FOOTER.some((p) => pathname.startsWith(p)) && <SignOff />}
+      <div className="h-24 lg:h-0" aria-hidden />
       <CartPill />
       <BottomNav />
       <Overlays />
