@@ -85,3 +85,25 @@ The tile reveal is scoped to the homepage hero. Other routes and the rest of the
 The logo finishes its glide within two seconds. Once the splash is removed, the hero tiles clear over roughly 1.8 seconds. Other pages and reduced-motion sessions skip the tile animation.
 
 The hero band now starts at the bottom edge of the header, with spacing inside the band for the headline and illustration.
+
+## Floating service illustrations
+
+Added the existing purple AC, hair dryer, and clipper-and-comb artwork around the house. The illustrations float at staggered intervals and stay still for reduced-motion users. Verified that the artwork fits at 320, 390, 1024, and 1440 pixels. The production build passed.
+
+## Default house artwork
+
+The hero opens in color and switches to the blueprint on hover or keyboard focus. Scrolling still brightens the solar panels, fan, and AC in the colored view. Added a light bulb and tap to the floating artwork. Verified both house states and the five illustrations in Chromium.
+
+## Clearer floating illustrations
+
+Reworked the five floating hero illustrations from the earlier artwork with transparent cutouts and tighter crops in the original stronger purple palette. The dedicated hero files live in `public/hero-services/`. Checked image loading, placement, and the service link at 320, 390, and 1440 pixels.
+
+## Individual illustration motion
+
+Added a cleaning caddy, hammer, and paint roller, bringing the floating hero illustrations to eight. Hover lifts and tilts the illustration under the pointer. Reduced-motion mode skips the lift and tilt. Checked all eight hover targets on desktop and the eight-image layout at 320 px.
+
+## Illustration entrance after the splash
+
+Reprocessed the eight hero cutouts from the original artwork using the existing deeper purple colors, with smooth edges and internal detail. The illustrations stay hidden until the hero tiles finish clearing, then move from inside the house to their floating positions in sequence. Verified the order and final positions on phone and desktop, and checked reduced motion.
+
+Reduced all eight floating hero illustrations by about 20 percent on phone and desktop. Verified the new sizes in Chromium.

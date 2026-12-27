@@ -384,8 +384,8 @@ function HousePreview() {
 
   return (
       <div className="house-preview" ref={preview}>
-        <img src="/house-linework.webp" alt="" width="1080" height="720" fetchPriority="high" />
-        <img className="house-colour" src="/house-colour.webp" alt="" width="1080" height="720" />
+        <img src="/house-linework.webp" alt="" width="1080" height="720" />
+        <img className="house-colour" src="/house-colour.webp" alt="" width="1080" height="720" fetchPriority="high" />
         {['solar', 'fan', 'ac'].map(fixture => (
           <img key={fixture} className={`house-highlight house-highlight--${fixture}`}
             src="/house-colour.webp" alt="" width="1080" height="720" />
@@ -418,7 +418,23 @@ export default function Home() {
               Find a service <ArrowRight className="size-4" aria-hidden />
             </a>
           </div>
-          <HousePreview />
+          <div className="hero-visual">
+            {[
+              ['ac', 'aircon'],
+              ['dryer', 'salon'],
+              ['barber', 'barber'],
+              ['light', 'electrical'],
+              ['tap', 'plumbing'],
+              ['caddy', 'cleaning'],
+              ['hammer', 'carpentry'],
+              ['roller', 'painting'],
+            ].map(([position, illustration]) => (
+              <div key={position} className={`hero-prop hero-prop--${position}`} aria-hidden="true">
+                <img className="float-slow" src={`/hero-services/${illustration}.webp`} alt="" width="320" height="320" />
+              </div>
+            ))}
+            <HousePreview />
+          </div>
         </div>
         <div>
           <div>

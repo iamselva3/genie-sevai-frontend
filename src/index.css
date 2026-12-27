@@ -266,8 +266,64 @@
   opacity: 0.65;
 }
 
+.hero-visual { position: relative; width: 100%; max-width: 36rem; justify-self: center; }
+.hero-prop {
+  position: absolute;
+  z-index: 1;
+  width: clamp(46px, 5.6vw, 82px);
+  pointer-events: none;
+}
+.hero-revealing .hero-prop { visibility: hidden; }
+.hero-prop img { display: block; width: 100%; height: auto; aspect-ratio: 1; object-fit: contain; }
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .hero-prop { pointer-events: auto; }
+  .hero-prop img { transition: translate 220ms ease-out, rotate 220ms ease-out, scale 220ms ease-out; }
+  .hero-prop:hover { z-index: 2; }
+  .hero-prop:hover img {
+    animation-play-state: paused;
+    translate: 0 -9px;
+    rotate: 9deg;
+    scale: 1.16;
+  }
+}
+
+.hero-prop--ac { left: -13%; top: 9%; rotate: -5deg; }
+.hero-prop--dryer { left: -15%; bottom: 13%; rotate: 7deg; width: clamp(51px, 6.4vw, 93px); }
+.hero-prop--dryer img { animation-delay: -2s; }
+.hero-prop--barber { right: 0; top: -2%; rotate: 7deg; width: clamp(34px, 4vw, 59px); }
+.hero-prop--barber img { animation-delay: -4s; }
+.hero-prop--light { left: 25%; top: -7%; rotate: -7deg; width: clamp(30px, 4vw, 58px); }
+.hero-prop--light img { animation-delay: -1s; }
+.hero-prop--tap { right: -4%; bottom: 6%; rotate: 9deg; width: clamp(36px, 4.8vw, 67px); }
+.hero-prop--tap img { animation-delay: -3.5s; }
+.hero-prop--caddy { right: -5%; top: 38%; rotate: -7deg; width: clamp(34px, 4vw, 58px); }
+.hero-prop--caddy img { animation-delay: -1.5s; }
+.hero-prop--hammer { left: 20%; bottom: -9%; rotate: -11deg; width: clamp(34px, 4.4vw, 62px); }
+.hero-prop--hammer img { animation-delay: -5s; }
+.hero-prop--roller { right: 24%; top: -9%; rotate: 11deg; width: clamp(29px, 3.6vw, 51px); }
+.hero-prop--roller img { animation-delay: -2.5s; }
+
+
+@media (max-width: 818px) {
+  .hero-prop--ac, .hero-prop--dryer { left: -4%; }
+  .hero-prop--caddy, .hero-prop--tap { right: 0; }
+}
+
+@media (max-width: 511px) {
+  .hero-visual { max-width: 310px; }
+  .hero-prop--ac { left: 0; top: 4%; width: 42px; }
+  .hero-prop--dryer { left: 0; bottom: 3%; width: 43px; }
+  .hero-prop--barber { right: 1%; top: 0; width: 32px; }
+  .hero-prop--light { left: 26%; top: 0; width: 29px; }
+  .hero-prop--tap { right: 0; bottom: 2%; width: 34px; }
+  .hero-prop--caddy { top: 34%; width: 25px; }
+  .hero-prop--hammer { left: 23%; bottom: -7%; width: 27px; }
+  .hero-prop--roller { right: 17%; top: -4%; width: 25px; }
+}
+
 .house-preview {
-  --house-reveal: var(--house-scroll, 0);
+  --house-colour-visible: 1;
   position: relative;
   width: 100%;
   max-width: 36rem;
@@ -278,7 +334,7 @@
 .house-preview .house-colour {
   position: absolute;
   inset: 0;
-  opacity: var(--house-reveal);
+  opacity: var(--house-colour-visible);
   transition: opacity 200ms ease-out;
 }
 .house-highlight {
@@ -286,7 +342,7 @@
   inset: 0;
   pointer-events: none;
   filter: brightness(1.22) saturate(1.5);
-  opacity: clamp(0, (var(--house-reveal) - var(--highlight-start)) * 4, 1);
+  opacity: calc(var(--house-colour-visible) * clamp(0, (var(--house-scroll, 0) - var(--highlight-start)) * 4, 1));
   transition: opacity 180ms ease-out;
 }
 
@@ -305,10 +361,10 @@
 }
 
 .home-intro:focus-within .house-preview,
-body:has(.primary-nav a[href="/"][aria-current="page"]:focus-visible) .house-preview { --house-reveal: 1; }
+body:has(.primary-nav a[href="/"][aria-current="page"]:focus-visible) .house-preview { --house-colour-visible: 0; }
 @media (hover: hover) {
   .house-preview:hover,
-  body:has(.primary-nav a[href="/"][aria-current="page"]:hover) .house-preview { --house-reveal: 1; }
+  body:has(.primary-nav a[href="/"][aria-current="page"]:hover) .house-preview { --house-colour-visible: 0; }
 }
 
 .service-directory {
