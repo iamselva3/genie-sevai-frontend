@@ -99,6 +99,17 @@
     outline: 2px solid var(--color-brand);
     outline-offset: 2px;
   }
+  img {
+    -webkit-user-drag: none;
+    user-select: none;
+    -webkit-touch-callout: none;
+  }
+  svg.sp-emblem, header a[aria-label="GenieOne home"] img, .home-intro img {
+    -webkit-user-drag: none;
+    user-select: none;
+    -webkit-touch-callout: none;
+    pointer-events: none;
+  }
   button, [role='button'] { cursor: pointer; }
   button:disabled { cursor: not-allowed; }
   input, textarea, select { font: inherit; }

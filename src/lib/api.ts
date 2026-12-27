@@ -32,7 +32,7 @@ export function categoryPhotoUrl(slug?: string | null, customUrl?: string | null
 export function servicePhotoUrl(opts: { slug?: string; group?: string; categorySlug?: string | null; imageUrl?: string | null }) {
   if (opts.imageUrl) return assetUrl(opts.imageUrl);
   const key = `${opts.slug ?? ''} ${opts.group ?? ''}`.toLowerCase();
-  const svc = (name: string) => `${R2_SERVICE_BASE}/${name}.jpg?v=2`;
+  const svc = (name: string) => `${R2_SERVICE_BASE}/${name}.jpg?v=3`;
 
   if (key.includes('kid')) return svc('kids-haircut');
   if (key.includes('wax')) return svc('waxing');
