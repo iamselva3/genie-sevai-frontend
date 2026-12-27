@@ -1,6 +1,7 @@
 import { useQuery } from '@tanstack/react-query';
 import { ArrowLeft, ArrowRight, Clock, ShoppingBag, Tag, Trash2 } from 'lucide-react';
 import { useEffect, useState, type FormEvent, type ReactNode } from 'react';
+import { createPortal } from 'react-dom';
 import { Link, useNavigate } from 'react-router-dom';
 import { BillCard } from '../components/booking';
 import { Button, Empty, FormError, Skeleton, Stepper } from '../components/ui';
@@ -171,21 +172,24 @@ export default function CartPage() {
   );
 }
 
-/** Sticky total + primary action above the dock on phones. */
+/** Sticky total + primary action on phones. */
 export function MobileBar({ total, children, top }: { total?: number; children: ReactNode; top?: ReactNode }) {
   return (
     <>
       <div className="h-24 lg:hidden" aria-hidden />
-      <div className="fixed inset-x-3 bottom-[92px] z-30 lg:hidden" data-testid="mobile-bar">
-        {top}
-        <div className="flex items-center gap-3 rounded-[22px] border border-line-2 bg-surface p-2.5 pl-4 shadow-block-md">
-          <div className="flex-none">
-            <p className="text-[11px] font-semibold uppercase tracking-wider text-mute">Total</p>
-            <p className="text-[18px] font-bold leading-tight">{total != null ? rupees(total) : '…'}</p>
+      {createPortal(
+        <div className="fixed inset-x-3 bottom-action z-30 lg:hidden" data-testid="mobile-bar">
+          {top}
+          <div className="flex items-center gap-3 rounded-[22px] border border-line-2 bg-surface p-2.5 pl-4 shadow-block-md">
+            <div className="flex-none">
+              <p className="text-[11px] font-semibold uppercase tracking-wider text-mute">Total</p>
+              <p className="text-[18px] font-bold leading-tight">{total != null ? rupees(total) : '…'}</p>
+            </div>
+            <div className="min-w-0 flex-1">{children}</div>
           </div>
-          <div className="min-w-0 flex-1">{children}</div>
-        </div>
-      </div>
+        </div>,
+        document.body,
+      )}
     </>
   );
 }

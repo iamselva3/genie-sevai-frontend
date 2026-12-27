@@ -1,5 +1,5 @@
 import { useQuery } from '@tanstack/react-query';
-import { ArrowRight, CalendarDays, ChevronDown, CircleHelp, Compass, House, MapPin, Search, ShoppingBag, User } from 'lucide-react';
+import { ArrowRight, ChevronDown, CalendarDays, CircleHelp, Compass, House, MapPin, Search, ShoppingBag, User } from 'lucide-react';
 import { useEffect, type ReactNode } from 'react';
 import { Link, NavLink, useLocation } from 'react-router-dom';
 import { useAuth } from '../context/auth';
@@ -57,92 +57,49 @@ function Header() {
     (home ? `${home.label} · ${[home.line1, home.line2].filter(Boolean).join(', ')}` : city ? `${city.name}, ${city.state}` : 'Choose your city');
 
   return (
-    <header className="sticky top-0 z-30 h-[var(--header-h)] border-b border-line bg-white/95 backdrop-blur-sm">
-      <div className="mx-auto grid h-full max-w-[1320px] grid-cols-[auto_1fr_auto] grid-rows-[64px_auto] items-center gap-x-3 px-4 md:grid-cols-[auto_minmax(0,260px)_1fr_auto_auto] md:grid-rows-1 md:gap-x-5 md:px-8">
-        <Link to="/" aria-label="GenieOne home" className="col-start-1 row-start-1 flex items-center">
-          <Wordmark className="w-[54px] md:w-[68px]" />
+    <header className="site-header">
+      <div className="site-shell masthead-layout">
+        <Link to="/" aria-label="GenieOne home" className="masthead-logo">
+          <img src="/genieone-logo-light.svg" width="152" height="104" alt="GenieOne" />
         </Link>
-
-        <button
-          type="button"
-          onClick={openCity}
-          data-testid="city-pill"
-          className="group col-start-2 row-start-1 min-w-0 text-left"
-          aria-label={`Change location, currently ${city?.name ?? 'not set'}`}
-        >
-          <span className="block truncate text-[15px] font-semibold leading-tight tracking-[-0.01em] text-ink md:text-[17px]">
-            {next ? (
-              <>
-                Next slot <span className="text-brand">{next.time}</span> <span className="text-[0.85em] font-medium text-mute">{next.when}</span>
-              </>
-            ) : (
-              <>Slots 8 AM – 8 PM</>
-            )}
+        <button type="button" onClick={openCity} data-testid="city-pill" className="service-location"
+          aria-label={`Change location, currently ${city?.name ?? 'not set'}`}>
+          <MapPin size={15} aria-hidden />
+          <span className="service-location-text">
+            <span className="service-place">{where}</span>
+            <span className="service-availability">{next ? `Next slot ${next.time} ${next.when}` : 'Slots 8 AM – 8 PM'}</span>
           </span>
-          <span className="mt-0.5 flex items-center gap-1 text-[12px] text-mute md:text-[13px]">
-            <MapPin className="size-3.5 flex-none text-brand" aria-hidden />
-            <span className="truncate">{where}</span>
-            <ChevronDown className="size-3.5 flex-none transition-transform group-hover:translate-y-0.5" aria-hidden />
-          </span>
+          <ChevronDown size={13} aria-hidden />
         </button>
-
-        <button
-          type="button"
-          onClick={openSearch}
-          aria-label="Search services"
-          className="col-span-3 col-start-1 row-start-2 flex h-11 items-center gap-3 self-start rounded-xl border border-line-2 bg-brand-mist px-4 text-left text-[14px] text-mute transition-colors hover:border-brand md:col-span-1 md:col-start-3 md:row-start-1 md:h-11 md:self-center"
-        >
-          <Search className="size-[17px] flex-none text-brand" aria-hidden />
-          <span className="flex-1 truncate">Search “AC service”, “deep cleaning”…</span>
-          <kbd className="hidden rounded-md border border-line-2 bg-white px-1.5 py-0.5 font-mono text-[11px] text-mute lg:inline">Ctrl K</kbd>
-        </button>
-
-        <nav aria-label="Desktop navigation" className="hidden items-center gap-1 lg:col-start-4 lg:row-start-1 lg:flex">
-          {NAV.filter((n) => n.to !== '/' && n.to !== '/account').map(({ to, label }) => (
-            <NavLink
-              key={to}
-              to={to}
-              className={({ isActive }) =>
-                `rounded-xl px-3.5 py-2 text-[14px] font-semibold transition-colors ${
-                  isActive ? 'bg-brand-soft text-brand' : 'text-ink-3 hover:bg-tile hover:text-ink'
-                }`
-              }
-            >
+        <nav aria-label="Primary" className="primary-nav">
+          {NAV.map(({ to, label, end, icon: Icon }) => (
+            <NavLink key={to} to={to} end={end}>
+              <Icon className="nav-icon" size={19} strokeWidth={1.6} aria-hidden />
               {label}
             </NavLink>
           ))}
         </nav>
-
-        <div className="col-start-3 row-start-1 flex items-center gap-2 md:col-start-4 lg:col-start-5">
-          <Link to="/cart" aria-label={`Cart, ${count} items`} className="relative grid size-10 place-items-center rounded-full border border-line-2 bg-white text-ink transition-colors hover:border-brand hover:text-brand">
-            <ShoppingBag className="size-[18px]" aria-hidden />
-            {count > 0 && <span className="absolute -right-1 -top-1 grid size-5 place-items-center rounded-full border-2 border-white bg-brand text-[10px] font-bold text-white">{count}</span>}
+        <div className="masthead-actions">
+          <button type="button" onClick={openSearch} aria-label="Search services">
+            <Search size={19} aria-hidden />
+          </button>
+          <Link to="/cart" aria-label={`Cart, ${count} items`}>
+            <ShoppingBag size={19} aria-hidden />
+            <span>Cart</span>
+            {count > 0 && <strong className="cart-count" aria-hidden>{count}</strong>}
           </Link>
           {customer ? (
-            <Link to="/account" aria-label="Your account" className="grid size-10 place-items-center rounded-full bg-brand-deep text-[13px] font-semibold text-white">
-              {initials(customer.name || 'You')}
+            <Link to="/account" aria-label="Your account">
+              <span className="masthead-initials" aria-hidden>{initials(customer.name || 'You')}</span>
             </Link>
           ) : (
-            <button type="button" onClick={() => !token && openAuth()} aria-label="Sign in" className="grid size-10 place-items-center rounded-full border border-line-2 bg-white text-ink transition-colors hover:border-brand hover:text-brand">
-              <User className="size-[18px]" aria-hidden />
+            <button type="button" onClick={() => !token && openAuth()} aria-label="Sign in">
+              <User size={19} aria-hidden />
             </button>
           )}
         </div>
       </div>
     </header>
-  );
-}
-
-function BottomNav() {
-  return (
-    <nav aria-label="Primary" className="primary-nav">
-      {NAV.map(({ to, label, icon: Icon, end }) => (
-        <NavLink key={to} to={to} end={end}>
-          <Icon aria-hidden size={21} strokeWidth={1.65} />
-          {label}
-        </NavLink>
-      ))}
-    </nav>
   );
 }
 
@@ -154,18 +111,18 @@ function CartPill() {
     <Link
       to="/cart"
       data-testid="cart-pill"
-      className="fixed inset-x-3 bottom-[84px] z-40 flex animate-rise items-center gap-3 rounded-2xl bg-brand-deep px-4 py-3 text-white shadow-block-lg md:inset-x-auto md:bottom-8 md:right-6 md:w-[340px]"
+      className="fixed inset-x-3 bottom-action z-40 flex animate-rise items-center gap-3 rounded-2xl bg-brand px-4 py-3 text-white shadow-block-lg md:inset-x-auto md:right-6 md:w-[340px]"
     >
-      <span className="grid size-10 place-items-center rounded-xl bg-brand">
-        <ShoppingBag className="size-5 text-white" aria-hidden />
+      <span className="grid size-10 place-items-center rounded-xl bg-white/15">
+        <ShoppingBag className="size-5" aria-hidden />
       </span>
       <span className="min-w-0 flex-1 leading-tight">
         <span className="block text-[15px] font-semibold">
           {count} item{count > 1 ? 's' : ''} · {rupees(subtotal)}
         </span>
-        <span className="block truncate text-[12px] text-white/75">{cart.category?.name}</span>
+        <span className="block truncate text-[12px] text-white/80">{cart.category?.name}</span>
       </span>
-      <span className="inline-flex items-center gap-1 text-[14px] font-semibold text-brand-light">
+      <span className="inline-flex items-center gap-1 text-[14px] font-semibold">
         View cart <ArrowRight className="size-4" aria-hidden />
       </span>
     </Link>
@@ -181,19 +138,19 @@ export function SignOff() {
     { title: 'Legal', links: [['Terms of service', '/terms'], ['Privacy policy', '/privacy']] },
   ];
   return (
-    <footer aria-label="More from GenieOne" className="lazy-section mt-20 bg-brand-deep text-white [contain-intrinsic-size:auto_360px]">
-      <div className="mx-auto grid max-w-[1320px] gap-10 px-4 py-12 md:grid-cols-[1.4fr_1fr_1fr_1fr] md:px-8 md:py-16">
+    <footer aria-label="More from GenieOne" className="lazy-section mt-12 border-t border-line bg-paper [contain-intrinsic-size:auto_360px]">
+      <div className="mx-auto grid max-w-[1320px] gap-10 px-4 py-8 md:grid-cols-[1.4fr_1fr_1fr_1fr] md:px-8 md:py-10">
         <div>
           <Wordmark />
-          <p className="mt-4 max-w-xs text-[14px] leading-relaxed text-white/70">Verified professionals at your door, any day from 8 AM to 8 PM. Fixed prices, and you pay only after the job.</p>
+          <p className="mt-4 max-w-xs text-[14px] leading-relaxed text-mute">Verified professionals at your door, any day from 8 AM to 8 PM. Fixed prices, and you pay only after the job.</p>
         </div>
         {cols.map((c) => (
           <div key={c.title}>
-            <p className="mb-3 text-[13px] font-semibold text-white">{c.title}</p>
-            <ul className="space-y-2.5 text-[14px] text-white/70">
+            <p className="mb-3 text-[13px] font-semibold text-ink">{c.title}</p>
+            <ul className="space-y-2.5 text-[14px] text-mute">
               {c.links.map(([label, to]) => (
                 <li key={to}>
-                  <Link className="transition-colors hover:text-brand-light" to={to}>
+                  <Link className="hover:text-brand" to={to}>
                     {label}
                   </Link>
                 </li>
@@ -202,8 +159,8 @@ export function SignOff() {
           </div>
         ))}
       </div>
-      <div className="border-t border-white/10">
-        <p className="mx-auto max-w-[1320px] px-4 py-5 text-[13px] text-white/60 md:px-8">© {year} GenieOne · Made in Tamil Nadu</p>
+      <div className="border-t border-line">
+        <p className="mx-auto max-w-[1320px] px-4 py-5 text-[13px] text-mute md:px-8">© {year} GenieOne · Made in Tamil Nadu</p>
       </div>
     </footer>
   );
@@ -213,20 +170,21 @@ const NO_FOOTER = ['/cart', '/checkout'];
 
 export function AppShell({ children }: { children: ReactNode }) {
   const { pathname } = useLocation();
+  const { count } = useCart();
+  const showFooter = !NO_FOOTER.some(prefix => pathname.startsWith(prefix));
   useEffect(() => {
     window.scrollTo({ top: 0 });
   }, [pathname]);
   return (
-    <div className="min-h-dvh">
-      <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:left-3 focus:top-3 focus:z-[90] focus:rounded-full focus:bg-brand focus:px-4 focus:py-2 focus:font-semibold focus:text-paper">
+    <div className="app-shell flex min-h-dvh flex-col">
+      <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:left-3 focus:top-3 focus:z-[90] focus:rounded-full focus:bg-brand focus:px-4 focus:py-2 focus:font-semibold focus:text-white">
         Skip to content
       </a>
       <Header />
-      <main id="main">{children}</main>
-      {!NO_FOOTER.some((p) => pathname.startsWith(p)) && <SignOff />}
-      <div className="h-24 lg:h-0" aria-hidden />
+      <main id="main" className="flex-1">{children}</main>
+      {showFooter && <SignOff />}
+      {showFooter && count > 0 && <div className="h-20 lg:hidden" aria-hidden />}
       <CartPill />
-      <BottomNav />
       <Overlays />
     </div>
   );

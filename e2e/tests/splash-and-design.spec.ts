@@ -11,18 +11,19 @@ test.describe('splash screen', () => {
     await expect(splash.locator('.letter-g')).toHaveCSS('animation-name', 'draw');
     await expect(splash.locator('.sp-emblem')).toBeVisible();
     await expect(splash.locator('img')).toHaveCount(0);
-    await expect(splash).toHaveCSS('background-color', 'rgb(7, 27, 58)');
+    expect(await splash.evaluate(el => getComputedStyle(el, '::before').backgroundColor)).toBe('rgb(22, 9, 42)');
     // The splash animates out and is removed from the page.
     await expect(splash).toHaveCount(0, { timeout: 6000 });
     await expect(page.getByRole('heading', { level: 1 })).toContainText('Home services');
   });
 
-  test('finishes at 2.2 seconds including its logo glide', async ({ page }) => {
+  test('lands the logo at two seconds before revealing the hero', async ({ page }) => {
     await page.clock.install();
     await page.clock.pauseAt(new Date(Date.now() + 1000));
     await page.goto('/?intro');
+    await expect(page.locator('.home-intro h1')).toBeAttached();
     const splash = page.locator('#splash');
-    await page.clock.runFor(1549);
+    await page.clock.runFor(1349);
     await expect(splash).not.toHaveClass(/exit/);
     await page.clock.runFor(1);
     await expect(splash).toHaveClass(/exit/);
@@ -30,6 +31,12 @@ test.describe('splash screen', () => {
     await expect(splash).toHaveCount(1);
     await page.clock.runFor(1);
     await expect(splash).toHaveCount(0);
+    const heroTiles = page.locator('.home-intro canvas.hero-pixels');
+    await expect(heroTiles).toHaveCount(1);
+    await page.clock.runFor(900);
+    await expect(heroTiles).toHaveCount(1);
+    await page.clock.runFor(1000);
+    await expect(heroTiles).toHaveCount(0);
   });
 
   test('is skipped on later page loads in the same session', async ({ page }) => {

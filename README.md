@@ -10,7 +10,7 @@ The customer website for **GenieOne**, a home-services platform. Customers can b
 
 Stack: React 18, Vite, Tailwind CSS v4, TanStack Query and React Router. Fonts are self-hosted, and the 3D effects are pure CSS.
 
-The customer website on `design-v2` uses midnight navy, slate, white and ice blue. The previous design is preserved on `backup/sevai-before-genieone`.
+The `new-desgin-2027` branch uses the illustrated-house layout in Milk White, Black Rock, Bluish Purple and Lavender Indigo. The mobile homepage shows three compact service cards per row. See [the design work log](DESIGN-WORK.md) for the changes and verification.
 
 ## Run
 
@@ -58,7 +58,7 @@ Host `dist/` as a static site with an SPA fallback, so unknown paths serve `inde
 - **Other pages**: account, help desk, become a professional, terms and privacy.
 ## Brand
 
-The shared GO and GenieOne lockup lives in `public/genieone-logo.svg`. The splash uses its animated `#intro` view. The logo-only splash runs for five seconds including its exit. The house illustration appears on the homepage. Colour tokens live in `src/index.css`.
+The shared GO and GenieOne lockup lives in `public/genieone-logo.svg`. The splash uses its animated `#intro` view. The logo-only splash runs for two seconds including its exit. The house illustration appears on the homepage. Colour tokens live in `src/index.css`.
 
 ## End-to-end tests (`e2e/`)
 

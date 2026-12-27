@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-4 -6 160 110" role="img" aria-labelledby="title">
+  <title id="title">GenieOne</title>
+
+  <g transform="translate(20,-4)">
+<g fill="none" stroke="#16092A" stroke-width="9">
+    <path class="letter-g" pathLength="1" d="M48 18a25 25 0 1 0 3 25H31"/>
+    <path class="letter-o" pathLength="1" d="M63 18a25 25 0 1 1-1 37"/>
+  </g>
+  <path class="star" fill="#D6B46A" d="M56 12q2 10 10 12-8 2-10 11-2-9-10-11 8-2 10-12Z"/>
+  </g>
+  <text class="name" x="76" y="94" text-anchor="middle" fill="#16092A" font-family="Arial, Helvetica, sans-serif" font-size="33" font-weight="500">GenieOne</text>
+</svg>

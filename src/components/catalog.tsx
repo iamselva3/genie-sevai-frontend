@@ -3,7 +3,7 @@ import clsx from 'clsx';
 import { ArrowUpRight, Check, Clock, Info, Plus, ShieldCheck, X } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { useCart } from '../context/cart';
-import { categoryPhotoUrl, servicePhotoUrl } from '../lib/api';
+import { servicePhotoUrl } from '../lib/api';
 import { compact, duration, rupees } from '../lib/format';
 import { useTilt } from '../lib/hooks';
 import type { Category, Service } from '../lib/types';
@@ -11,41 +11,15 @@ import { CategoryArt } from './art';
 import { Button, Modal, Pill, Rating, Stepper } from './ui';
 
 export function CategoryTile({ category }: { category: Category }) {
-  const unavailable = category.bookableCount === 0;
-  const price = unavailable ? 'Back soon' : category.startingPrice != null ? `from ${rupees(category.startingPrice)}` : '';
-  const photo = categoryPhotoUrl(category.slug, category.imageUrl);
+  const price = category.bookableCount === 0 ? 'Back soon' : category.startingPrice != null ? `from ${rupees(category.startingPrice)}` : '';
   return (
-    <Link
-      to={`/c/${category.slug}`}
-      data-testid="category-tile"
-      data-slug={category.slug}
-      className="group flex flex-col rounded-2xl border border-line bg-white p-3 transition-all duration-200 hover:-translate-y-0.5 hover:border-brand hover:shadow-block-md"
-    >
-      <span className="relative block aspect-[4/3] w-full overflow-hidden rounded-xl bg-tile">
-        {photo ? (
-          <CatalogPhoto
-            icon={category.icon}
-            src={photo}
-            alt={category.name}
-            loading="lazy"
-            decoding="async"
-            className="absolute inset-0 size-full object-cover transition-transform duration-300 group-hover:scale-105"
-          />
-        ) : (
-          <span className="grid size-full place-items-center">
-            <CategoryArt icon={category.icon} className="w-[72%]" />
-          </span>
-        )}
+    <Link to={`/c/${category.slug}`} data-testid="category-tile" data-slug={category.slug} className="directory-entry">
+      <CategoryArt icon={category.icon} className="directory-art" />
+      <span className="min-w-0">
+        <span className="block font-semibold leading-tight">{category.name}</span>
+        {price && <span className="mt-1 block text-sm text-mute">{price}</span>}
       </span>
-      <span className="mt-3 flex items-start justify-between gap-2">
-        <span className="line-clamp-2 text-[14.5px] font-semibold leading-snug text-ink group-hover:text-brand">{category.name}</span>
-        <ArrowUpRight aria-hidden size={16} className="mt-0.5 flex-none text-mute transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-brand" />
-      </span>
-      {price && (
-        <span className={clsx('mt-1.5 w-fit rounded-md px-2 py-0.5 text-[11.5px] font-semibold', unavailable ? 'bg-tile text-mute' : 'bg-brand-soft text-brand')}>
-          {price}
-        </span>
-      )}
+      <ArrowUpRight aria-hidden size={18} className="directory-arrow" />
     </Link>
   );
 }

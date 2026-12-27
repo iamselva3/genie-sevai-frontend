@@ -1,16 +1,27 @@
 import { createCustomer, expect, test, useCustomerSession } from './fixtures';
 
 test.describe('phone layout', () => {
-  test('uses a bottom dock instead of the desktop rail', async ({ page }) => {
+  test('keeps the bottom navigation visible on phones', async ({ page }) => {
     await page.goto('/');
-    const dock = page.locator('nav[aria-label="Primary"]:visible');
-    await expect(dock).toHaveCount(1);
+    const nav = page.getByRole('banner').getByRole('navigation', { name: 'Primary' });
+    await expect(nav).toHaveCount(1);
     for (const label of ['Home', 'Explore', 'Bookings', 'Account']) {
-      await expect(dock.getByRole('link', { name: label })).toBeVisible();
+      await expect(nav.getByRole('link', { name: label })).toBeVisible();
     }
-    await dock.getByRole('link', { name: 'Explore' }).click();
+    await nav.getByRole('link', { name: 'Explore' }).click();
     await expect(page).toHaveURL(/\/explore$/);
-    await expect(dock.getByRole('link', { name: 'Explore' })).toHaveAttribute('aria-current', 'page');
+    await expect(nav.getByRole('link', { name: 'Explore' })).toHaveAttribute('aria-current', 'page');
+  });
+
+  test('home displays illustrated services three across', async ({page}) => {
+    await page.goto('/');
+    const tiles = page.getByTestId('category-grid').getByTestId('category-tile');
+    await expect(tiles).toHaveCount(10);
+    const top = await tiles.evaluateAll(links => links.map(link => link.getBoundingClientRect().top));
+    expect(top.filter(y => y === top[0])).toHaveLength(3);
+    await tiles.locator('img.directory-art').first().waitFor({state:'attached'});
+    await tiles.filter({hasText:'Home Cleaning'}).click();
+    await expect(page).toHaveURL(/\/c\/cleaning$/);
   });
 
   test('no page scrolls sideways', async ({ page, request }) => {
@@ -20,7 +31,7 @@ test.describe('phone layout', () => {
       await page.goto(path);
       await page.waitForLoadState('networkidle');
       await expect(page).toHaveTitle(/GenieOne/);
-      await expect(page.locator('body')).toHaveCSS('background-color', 'rgb(7, 27, 58)');
+      await expect(page.locator('body')).toHaveCSS('background-color', 'rgb(255, 255, 255)');
       // clientWidth, not innerWidth: a too-wide page makes phones zoom out, which grows innerWidth too.
       const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
       expect(overflow, `horizontal overflow on ${path}`).toBeLessThanOrEqual(0);
